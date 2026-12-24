@@ -1,0 +1,11 @@
+/* The screen gives up the height of the line, so the page still does not scroll. */
+#app > main > .gc-full { height: calc(100dvh - 2.25rem); padding-bottom: 0.5rem; }
+.links { display: flex; align-items: center; gap: 1.5rem; height: 2.25rem; padding: 0 1.25rem; color: #8b949e; font: 0.875rem "Saira Semi Condensed", system-ui, sans-serif; white-space: nowrap; }
+.links b { margin-right: auto; font-weight: 500; }
+.links a { color: inherit; text-decoration: none; }
+.links a:hover, .links [aria-current] { color: #eef3f7; }
+.links a:focus-visible { outline: 2px solid #eef3f7; outline-offset: 3px; }
+@media (max-width: 42rem) {
+  .links { justify-content: space-between; gap: 0.75rem; padding: 0 0.75rem; }
+  .links b { display: none; }
+}

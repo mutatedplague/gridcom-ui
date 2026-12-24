@@ -34,7 +34,7 @@ function Components() {
       <header className="top">
         <div>
           <h1>Gridcom UI</h1>
-          <p>React components for sci-fi interfaces. Whole screens: <a href="./index.html">a control room</a>, <a href="./observatory.html">an observatory</a></p>
+          <p>React components for sci-fi interfaces. Whole screens: <a href="./index.html">a control room</a>, <a href="./observatory.html">an observatory</a>. Also: <a href="https://github.com/mutatedplague/gridcom-ui">GitHub</a>, <a href="./llms-full.txt">all docs in one file, for an AI</a></p>
         </div>
         <div className="controls">
           {Object.keys(themes).map((name) => (

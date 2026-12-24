@@ -21,6 +21,17 @@ for (const [name, path, ready] of [["control room", "/index.html", ".gc-globe"],
   }
 }
 
+test("from every page there is a way to the others, and to GitHub", async ({ page, request }) => {
+  for (const path of ["/index.html", "/observatory.html", "/components.html"]) {
+    await page.goto(path);
+    await expect(page.getByRole("link", { name: "GitHub" })).toBeVisible();
+    const links = await page.locator("a").evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).href));
+    const own = links.filter((l) => l.startsWith("http://localhost"));
+    expect(own.length).toBeGreaterThan(1);
+    for (const link of new Set(own.map((l) => l.split("#")[0]))) expect((await request.get(link)).ok(), link).toBe(true);
+  }
+});
+
 test("the docs are on the site as Markdown, and the registry as JSON", async ({ request }) => {
   const llms = await (await request.get("/llms.txt")).text();
   const links = [...llms.matchAll(/\]\(\.\/([^)]+)\)/g)].map((m) => m[1]);

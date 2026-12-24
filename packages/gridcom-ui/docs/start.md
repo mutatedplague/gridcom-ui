@@ -187,13 +187,13 @@ Then leave out both imports in the code.
 
 ## One component, as source
 
-Those who would rather have the source in their own project can copy single components with shadcn. The demo site serves them as `/r/<component>.json`. There is no public demo site yet, so this address works only while the demo runs on your own computer: in the cloned repository, `npm run docs` and then `npm run dev`. Then, in your project:
+Those who would rather have the source in their own project can copy single components with shadcn. The demo site has them:
 
 ```bash
-npx shadcn@latest add http://localhost:5199/r/board.json
+npx shadcn@latest add https://mutatedplague.github.io/gridcom-ui/r/board.json
 ```
 
-The files land in `components/gridcom/`, each component with everything it needs. Import from there in place of `"gridcom-ui"`: `import { Board, BoardPanel } from "@/components/gridcom/board"`. `/r/all.json` has everything. Use one way or the other, not both: a `Board` from the package does not know a `Gridcom` that was copied.
+The files land in `components/gridcom/`, each component with everything it needs. Import from there in place of `"gridcom-ui"`: `import { Board, BoardPanel } from "@/components/gridcom/board"`. `r/all.json` has everything, and the other components are there by their names, `r/pick-list.json` for example. Use one way or the other, not both: a `Board` from the package does not know a `Gridcom` that was copied.
 
 ## Less motion
 

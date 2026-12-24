@@ -2,6 +2,8 @@
 
 React components for sci-fi interfaces: panels with cut corners that grow to full screen, a globe, a timeline, rings, meters, traces, and sounds made in code. For dashboards, wall displays, control rooms and game menus.
 
+**[See the demo](https://mutatedplague.github.io/gridcom-ui/)**, or [every component by itself](https://mutatedplague.github.io/gridcom-ui/components.html).
+
 White light on black, thin lines, one calm move at a time. Colour is kept for what it means.
 
 It is not on npm yet. Until it is, make the package from the repository, in the folder above your project:
@@ -50,7 +52,7 @@ The docs are written for people and for AI tools, and they come with the package
 
 > Build the interface with gridcom-ui. First read node_modules/gridcom-ui/AGENTS.md, then the page in node_modules/gridcom-ui/docs/ of each component you use.
 
-For a chat without your files, paste `llms-full.txt`.
+For a chat without your files, give it https://mutatedplague.github.io/gridcom-ui/llms-full.txt, or paste what is in it.
 
 ## Docs
 
