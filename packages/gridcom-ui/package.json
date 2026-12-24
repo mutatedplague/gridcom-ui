@@ -1,0 +1,56 @@
+{
+  "name": "gridcom-ui",
+  "version": "0.1.0",
+  "description": "React components for sci-fi interfaces: cut-corner panels that grow to full screen, a globe, a timeline, rings, meters, traces, and sounds made in code.",
+  "keywords": [
+    "react",
+    "sci-fi",
+    "hud",
+    "dashboard",
+    "ui",
+    "components",
+    "futuristic",
+    "web-audio"
+  ],
+  "homepage": "https://github.com/mutatedplague/gridcom-ui#readme",
+  "bugs": "https://github.com/mutatedplague/gridcom-ui/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mutatedplague/gridcom-ui.git",
+    "directory": "packages/gridcom-ui"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "AGENTS.md",
+    "llms.txt",
+    "llms-full.txt"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/saira-semi-condensed": "^5.3.1"
+  }
+}

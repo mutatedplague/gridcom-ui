@@ -1,0 +1,45 @@
+# Gridcom UI
+
+> React components for sci-fi interfaces: panels with cut corners that grow to full screen, a globe, a timeline, rings, meters, traces, and sounds made in code. For dashboards, wall displays, control rooms and game menus. React 19, one stylesheet, no Tailwind or Next.js needed.
+
+Read "Start" first: it has the setup, how a screen is put together, and a whole small app. Then read the page of each component you use. Every page has the props as they are in the source, a complete example, and the mistakes to avoid. Everything in one file: [llms-full.txt](./llms-full.txt).
+
+## Start
+
+- [Start](./docs/start.md): install, the one stylesheet, a whole screen, colours, Next.js, Tailwind, big screens
+- [Rules for agents](./AGENTS.md): the short list of what to do and what not to do
+
+## Screen
+
+- [Gridcom and themes](./docs/theme.md): White, gold and blue come with it. A new one takes one colour.
+- [Board](./docs/board.md): Panels in a grid. Press one: it grows out of its place. The arrow keys go to the one beside it, Escape goes back.
+- [Bar](./docs/bar.md): A band along the top of a screen.
+- [Boot](./docs/boot.md): A start-up sequence. Any key or click skips it.
+- [Alert](./docs/alert.md): Comes up over everything, and goes the way it came.
+- [Sound](./docs/sound.md): One short sound for each kind of event, made in code. Off until it is turned on.
+
+## Boxes and controls
+
+- [Panel](./docs/panel.md): A framed box with a title along the top.
+- [Frame](./docs/frame.md): The box itself, with two corners cut off.
+- [Split](./docs/split.md): Two things beside each other; one under the other where there is no room.
+- [Button](./docs/button.md): A small framed button.
+
+## Lists and values
+
+- [PickList](./docs/pick-list.md): A list with a solid light row that glides to the picked item.
+- [List](./docs/list.md): The same rows, to read only.
+- [Facts](./docs/facts.md): Labelled values in columns.
+- [Mark](./docs/mark.md): The state of something, by shape as well as colour.
+
+## Readings
+
+- [Globe](./docs/globe.md): A turning globe with places marked on it and arcs between them. It can be pointed at a place.
+- [Timeline](./docs/timeline.md): A band of time with events, spans and a line for now. Readable when events crowd together.
+- [Readout](./docs/readout.md): Many small labelled values close together, that show which one changed.
+- [Trace](./docs/trace.md): Readings over time, with a second set mirrored below the line.
+- [Rings](./docs/rings.md): Up to four percentages as rings.
+- [Meter](./docs/meter.md): One reading over a scale cut into segments.
+- [Ticker and FlipText](./docs/ticker.md): Numbers that count to their new value, and characters that come up into place.
+- [Clock](./docs/clock.md): The time, and if you like the seconds as a ring of sixty marks.
+- [KeyFace](./docs/key-face.md): A panel drawn small, for the screens in the keys of a macro keypad.

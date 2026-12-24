@@ -1,0 +1,1536 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "gridcom",
+  "homepage": "https://github.com/mutatedplague/gridcom-ui",
+  "items": [
+    {
+      "name": "all",
+      "type": "registry:component",
+      "title": "Gridcom UI",
+      "description": "Every component of Gridcom UI.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/index.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/index.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/alert.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/alert.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/mark.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/mark.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/reduced.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/reduced.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/bar.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/bar.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/board.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/board.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/board-motion.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/board-motion.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/spring.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/spring.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/rem.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/rem.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/panel.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/panel.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/boot.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/boot.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/button.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/button.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/clock.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/clock.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/ticker.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/ticker.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/facts.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/facts.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/frame.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/frame.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/globe.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/globe.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/globe-view.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/globe-view.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/land.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/land.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/key-face.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/key-face.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/list.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/list.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/meter.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/meter.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/pick-list.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/pick-list.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/readout.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/readout.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/rings.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/rings.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound-control.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/sound-control.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/split.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/split.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/timeline.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/timeline-layout.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/timeline-layout.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/trace.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/trace.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom, where the docs say \"gridcom-ui\"."
+    },
+    {
+      "name": "alert",
+      "type": "registry:component",
+      "title": "Alert",
+      "description": "Comes up over everything, and goes the way it came.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/alert.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/alert.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/mark.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/mark.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/reduced.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/reduced.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/alert."
+    },
+    {
+      "name": "bar",
+      "type": "registry:component",
+      "title": "Bar",
+      "description": "A band along the top of a screen.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/bar.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/bar.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/bar."
+    },
+    {
+      "name": "board",
+      "type": "registry:component",
+      "title": "Board",
+      "description": "Panels in a grid. Press one: it grows out of its place. The arrow keys go to the one beside it, Escape goes back.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/board.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/board.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/board-motion.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/board-motion.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/reduced.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/reduced.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/spring.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/spring.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/rem.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/rem.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/panel.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/panel.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/board."
+    },
+    {
+      "name": "boot",
+      "type": "registry:component",
+      "title": "Boot",
+      "description": "A start-up sequence. Any key or click skips it.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/boot.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/boot.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/reduced.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/reduced.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/boot."
+    },
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "A small framed button.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/button.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/button.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/button."
+    },
+    {
+      "name": "clock",
+      "type": "registry:component",
+      "title": "Clock",
+      "description": "The time, and if you like the seconds as a ring of sixty marks.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/clock.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/clock.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/rem.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/rem.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/ticker.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/ticker.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/reduced.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/reduced.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/clock."
+    },
+    {
+      "name": "facts",
+      "type": "registry:component",
+      "title": "Facts",
+      "description": "Labelled values in columns.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/facts.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/facts.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/facts."
+    },
+    {
+      "name": "frame",
+      "type": "registry:component",
+      "title": "Frame",
+      "description": "The box itself, with two corners cut off.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/frame.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/frame.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/rem.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/rem.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/frame."
+    },
+    {
+      "name": "globe",
+      "type": "registry:component",
+      "title": "Globe",
+      "description": "A turning globe with places marked on it and arcs between them. It can be pointed at a place.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/globe.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/globe.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/globe-view.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/globe-view.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/land.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/land.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/spring.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/spring.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/reduced.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/reduced.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/rem.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/rem.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/globe."
+    },
+    {
+      "name": "key-face",
+      "type": "registry:component",
+      "title": "KeyFace",
+      "description": "A panel drawn small, for the screens in the keys of a macro keypad.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/key-face.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/key-face.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/key-face."
+    },
+    {
+      "name": "list",
+      "type": "registry:component",
+      "title": "List",
+      "description": "The same rows, to read only.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/list.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/list.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/mark.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/mark.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/list."
+    },
+    {
+      "name": "mark",
+      "type": "registry:component",
+      "title": "Mark",
+      "description": "The state of something, by shape as well as colour.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/mark.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/mark.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/mark."
+    },
+    {
+      "name": "meter",
+      "type": "registry:component",
+      "title": "Meter",
+      "description": "One reading over a scale cut into segments.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/meter.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/meter.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/ticker.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/ticker.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/reduced.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/reduced.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/meter."
+    },
+    {
+      "name": "panel",
+      "type": "registry:component",
+      "title": "Panel",
+      "description": "A framed box with a title along the top.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/panel.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/panel.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/panel."
+    },
+    {
+      "name": "pick-list",
+      "type": "registry:component",
+      "title": "PickList",
+      "description": "A list with a solid light row that glides to the picked item.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/pick-list.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/pick-list.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/list.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/list.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/mark.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/mark.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/rem.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/rem.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/pick-list."
+    },
+    {
+      "name": "readout",
+      "type": "registry:component",
+      "title": "Readout",
+      "description": "Many small labelled values close together, that show which one changed.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/readout.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/readout.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/mark.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/mark.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/rem.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/rem.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/ticker.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/ticker.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/reduced.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/reduced.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/readout."
+    },
+    {
+      "name": "rings",
+      "type": "registry:component",
+      "title": "Rings",
+      "description": "Up to four percentages as rings.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/rings.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/rings.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/rem.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/rem.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/ticker.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/ticker.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/reduced.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/reduced.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/rings."
+    },
+    {
+      "name": "sound-control",
+      "type": "registry:component",
+      "title": "SoundControl",
+      "description": "Turns the sound on and off, and sets how loud it is.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/sound-control.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/sound-control.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/button.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/button.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/sound-control."
+    },
+    {
+      "name": "split",
+      "type": "registry:component",
+      "title": "Split",
+      "description": "Two things beside each other; one under the other where there is no room.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/split.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/split.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/split."
+    },
+    {
+      "name": "ticker",
+      "type": "registry:component",
+      "title": "Ticker",
+      "description": "Numbers that count to their new value, and characters that come up into place.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/ticker.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/ticker.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/reduced.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/reduced.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/ticker."
+    },
+    {
+      "name": "timeline",
+      "type": "registry:component",
+      "title": "Timeline",
+      "description": "A band of time with events, spans and a line for now. Readable when events crowd together.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/timeline.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/mark.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/mark.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/tone.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/tone.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/rem.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/rem.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/timeline-layout.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/timeline-layout.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/timeline."
+    },
+    {
+      "name": "trace",
+      "type": "registry:component",
+      "title": "Trace",
+      "description": "Readings over time, with a second set mirrored below the line.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@^5.3.2",
+        "@fontsource/saira-semi-condensed@^5.3.1"
+      ],
+      "files": [
+        {
+          "path": "packages/gridcom-ui/src/trace.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/trace.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/cx.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/cx.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/reduced.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/reduced.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/rem.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/rem.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/gridcom.tsx",
+          "type": "registry:component",
+          "target": "@components/gridcom/gridcom.tsx"
+        },
+        {
+          "path": "packages/gridcom-ui/src/sound.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/sound.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/themes.ts",
+          "type": "registry:lib",
+          "target": "@components/gridcom/themes.ts"
+        },
+        {
+          "path": "packages/gridcom-ui/src/styles.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/styles.css"
+        },
+        {
+          "path": "packages/gridcom-ui/src/fonts.css",
+          "type": "registry:file",
+          "target": "@components/gridcom/fonts.css"
+        }
+      ],
+      "docs": "Import components/gridcom/styles.css once (with Tailwind 4: @import it in your main stylesheet, after tailwindcss, with layer(components)), and components/gridcom/fonts.css for the fonts. Put one <Gridcom> from components/gridcom/gridcom round everything. Then import from components/gridcom/trace."
+    }
+  ]
+}

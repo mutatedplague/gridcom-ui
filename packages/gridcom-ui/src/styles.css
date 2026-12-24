@@ -1,0 +1,826 @@
+/* Gridcom UI. White light on black, in frames with two cut corners. Colour is kept for what it means: amber says look at
+   this, red says something is down. <Gridcom> writes the theme's colours over the ones below. */
+
+.gc {
+  --gc-hull: #050608;
+  --gc-grid: #0e1013;
+  --gc-card: #0a0c0f;
+  --gc-line: #2b3138;
+  --gc-light: #f1f4f7;
+  --gc-on-light: #07090b;
+  --gc-text: #dfe3e7;
+  --gc-quiet: #8b929a;
+  --gc-warn: #ffab2e;
+  --gc-down: #ff4438;
+
+  --gc-font: "Saira Semi Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --gc-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --gc-gap: 0.75rem;
+  --gc-cut: 0.875rem;
+  /* Lines are one pixel, and whole pixels more where the letters are very large: a 4K screen that is not scaled. */
+  --gc-hair: 1px;
+  /* The one curve: quick to leave, slow to land, no bounce. */
+  --gc-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --gc-glide: cubic-bezier(0.32, 0.72, 0, 1);
+
+  position: relative;
+  background-color: var(--gc-hull);
+  color: var(--gc-text);
+  font-family: var(--gc-font);
+  font-size: 1rem;
+  line-height: 1.4;
+  color-scheme: dark;
+  scrollbar-color: var(--gc-line) transparent;
+}
+.gc,
+.gc *,
+.gc *::before,
+.gc *::after {
+  box-sizing: border-box;
+}
+.gc-grid {
+  background-image:
+    linear-gradient(to right, var(--gc-grid) var(--gc-hair), transparent var(--gc-hair)),
+    linear-gradient(to bottom, var(--gc-grid) var(--gc-hair), transparent var(--gc-hair));
+  background-size: 3rem 3rem;
+}
+.gc-full {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gc-gap);
+  height: 100dvh;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow: hidden;
+}
+
+@supports (width: round(down, 1px, 1px)) {
+  .gc { --gc-hair: max(1px, round(down, 0.0625rem, 1px)); }
+}
+
+.gc-label {
+  color: var(--gc-quiet);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.gc-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- frames --------------------------------------------------------------------------------------- */
+
+/* Two solid shapes behind the content: the edge, and the fill one pixel inside it, so the edge is just as thin across
+   the cut corners. The content is not clipped itself: that would cost a slow computer a layer for every frame. */
+.gc-frame {
+  --edge: var(--gc-line);
+  --fill: var(--gc-card);
+  position: relative;
+  isolation: isolate;
+  padding: var(--gc-hair);
+  background: none;
+}
+.gc-frame::before,
+.gc-frame::after {
+  --in: var(--gc-cut);
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: var(--edge);
+  clip-path: polygon(0 0, calc(100% - var(--in)) 0, 100% var(--in), 100% 100%, var(--in) 100%, 0 calc(100% - var(--in)));
+}
+.gc-frame::after {
+  --in: calc(var(--gc-cut) - 0.586 * var(--gc-hair));
+  z-index: -1;
+  inset: var(--gc-hair);
+  background: var(--fill);
+}
+.gc-frame[data-tone="warn"] { --edge: var(--gc-warn); }
+.gc-frame[data-tone="down"] { --edge: var(--gc-down); }
+.gc-frame[data-lit] {
+  --edge: var(--gc-light);
+  --fill: var(--gc-light);
+  color: var(--gc-on-light);
+}
+
+.gc-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.gc-panel-head {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.125rem;
+  padding: 0.25rem 1rem;
+  border-bottom: var(--gc-hair) solid var(--gc-line);
+}
+.gc-panel-title {
+  overflow: hidden;
+  margin: 0;
+  color: var(--gc-quiet);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.gc-panel-aside {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--gc-quiet);
+  font-family: var(--gc-mono);
+  font-size: 0.875rem;
+}
+.gc-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.75rem 1rem 0.875rem;
+  scrollbar-width: thin;
+}
+/* Nothing keeps this away from the cut corner, so it is cut along with it. */
+.gc-panel-body.gc-flush { padding: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, var(--gc-cut) 100%, 0 calc(100% - var(--gc-cut))); }
+
+.gc-panel-open,
+.gc-back {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.gc-panel-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.gc-panel-open:focus { outline: none; }
+.gc-panel-open:focus-visible::after {
+  outline: 2px solid var(--gc-light);
+  outline-offset: -4px;
+}
+.gc-back {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: -0.25rem;
+  place-items: center;
+}
+.gc-back svg {
+  width: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.gc-back:hover { color: var(--gc-light); }
+
+.gc :is(button, input, [role="listbox"], a):focus-visible {
+  outline: 2px solid var(--gc-light);
+  outline-offset: -3px;
+}
+.gc .gc-panel-open:focus-visible { outline: none; }
+
+/* ---- small parts ---------------------------------------------------------------------------------- */
+
+.gc-mark {
+  --ink: var(--gc-light);
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.75em;
+  height: 0.75em;
+  line-height: 0;
+}
+.gc-mark svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--ink);
+}
+.gc-mark[data-tone="idle"] { --ink: var(--gc-quiet); }
+.gc-mark[data-tone="down"] { --ink: var(--gc-down); }
+.gc-mark[data-tone="warn"] svg {
+  fill: none;
+  stroke: var(--gc-warn);
+  stroke-width: 2;
+}
+
+.gc-button {
+  --gc-cut: 0.4375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 1rem;
+  border: 0;
+  color: var(--gc-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.gc-button[data-tone="warn"] { color: var(--gc-warn); }
+.gc-button[data-tone="down"] { color: var(--gc-down); }
+.gc-button[data-tone="idle"] { --edge: color-mix(in srgb, var(--gc-light) 32%, var(--gc-card)); }
+.gc-button[data-lit] { --edge: var(--gc-light); color: var(--gc-on-light); }
+.gc-button:not(:disabled, [data-lit]):hover { --edge: currentColor; --fill: color-mix(in srgb, var(--gc-light) 14%, var(--gc-card)); }
+.gc-button:not(:disabled):active { --edge: var(--gc-light); --fill: var(--gc-light); color: var(--gc-on-light); }
+.gc-button:disabled { color: var(--gc-quiet); cursor: default; }
+.gc-button[data-lit]:focus-visible { outline-color: var(--gc-on-light); }
+
+.gc-sound {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.gc-sound input {
+  width: 6rem;
+  height: 1.5rem;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(var(--gc-line), var(--gc-line)) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+.gc-sound input::-webkit-slider-thumb {
+  width: 0.5rem;
+  height: 1.125rem;
+  appearance: none;
+  background: var(--gc-light);
+}
+.gc-sound input::-moz-range-thumb {
+  width: 0.5rem;
+  height: 1.125rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--gc-light);
+}
+.gc-sound input:disabled { cursor: default; }
+.gc-sound input:disabled::-webkit-slider-thumb { background: var(--gc-line); }
+.gc-sound input:disabled::-moz-range-thumb { background: var(--gc-line); }
+
+.gc-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  min-height: 5.5rem;
+}
+.gc-bar > * {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: min-content;
+  padding: 0.5rem 1.5rem;
+}
+.gc-bar h1 { margin: 0; font-size: 1.25rem; font-weight: 500; line-height: 1.35; }
+.gc-bar > * + * { border-inline-start: var(--gc-hair) solid var(--gc-line); }
+.gc-bar > :is(.gc-clock, .gc-sound) { flex-direction: row; flex-shrink: 0; align-items: center; justify-content: start; }
+
+.gc-facts {
+  display: grid;
+  grid-template-columns: repeat(var(--gc-columns, 3), minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+}
+.gc-facts > div { min-width: 0; }
+.gc-facts dd {
+  overflow: hidden;
+  margin: 0.125rem 0 0;
+  font-size: 1.125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gc-facts [data-tone="idle"] dd { color: var(--gc-quiet); }
+.gc-facts [data-tone="warn"] dd { color: var(--gc-warn); }
+.gc-facts [data-tone="down"] dd { color: var(--gc-down); }
+
+.gc-split {
+  display: grid;
+  grid-template-columns: var(--gc-split, 2fr 3fr);
+  align-items: start;
+  gap: 1.5rem 2rem;
+}
+.gc-split > * { min-width: 0; }
+
+/* ---- readings ------------------------------------------------------------------------------------- */
+
+.gc-ticker { font-variant-numeric: tabular-nums; }
+.gc-ticker[data-big] { font-family: var(--gc-mono); font-size: 2.75rem; font-weight: 300; line-height: 1.1; }
+.gc-ticker[data-tone="ok"] { color: var(--gc-light); }
+.gc-ticker[data-tone="warn"] { color: var(--gc-warn); }
+.gc-ticker[data-tone="down"] { color: var(--gc-down); }
+.gc-ticker[data-tone="idle"] { color: var(--gc-quiet); }
+.gc-flip { display: inline-flex; font-variant-numeric: tabular-nums; }
+.gc-flip > span { display: inline-block; white-space: pre; }
+
+.gc-meter { --ink: var(--gc-light); min-width: 0; }
+.gc-meter[data-tone="warn"] { --ink: var(--gc-warn); }
+.gc-meter[data-tone="down"] { --ink: var(--gc-down); }
+.gc-meter[data-tone="idle"] { --ink: var(--gc-quiet); }
+.gc-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.gc-meter-value { font-family: var(--gc-mono); font-size: 1.5rem; line-height: 1.2; }
+.gc-meter-track {
+  height: 0.625rem;
+  margin-top: 0.375rem;
+  background: color-mix(in srgb, var(--gc-light) 13%, var(--gc-card));
+  mask-image: repeating-linear-gradient(90deg, #000 0 0.3125rem, transparent 0.3125rem 0.4375rem);
+}
+.gc-meter-track > div { height: 100%; background: var(--ink); }
+.gc-meter-sub {
+  overflow: hidden;
+  margin-top: 0.25rem;
+  color: var(--gc-quiet);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gc-rings { display: flex; align-items: center; gap: 0.875rem; min-width: 0; }
+.gc-rings svg { flex-shrink: 0; transform: rotate(-90deg); }
+.gc-rings circle { fill: none; stroke-width: 8; }
+.gc-ring-track { stroke: color-mix(in srgb, var(--gc-light) 15%, var(--gc-card)); }
+.gc-ring { stroke: var(--gc-light); stroke-linecap: round; }
+[data-tone="warn"] > .gc-ring { stroke: var(--gc-warn); }
+[data-tone="down"] > .gc-ring { stroke: var(--gc-down); }
+.gc-rings-legend { display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: 0.75rem; min-width: 0; margin: 0; line-height: 1.3; }
+.gc-rings-legend > div { display: contents; }
+.gc-rings-legend dt { color: var(--gc-quiet); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.gc-rings-legend dd { margin: 0; font-family: var(--gc-mono); font-size: 1.125rem; }
+.gc-rings-legend [data-tone="warn"] dd { color: var(--gc-warn); }
+.gc-rings-legend [data-tone="down"] dd { color: var(--gc-down); }
+
+.gc-trace { min-width: 0; margin: 0; }
+.gc-trace[data-fill] { display: flex; flex-direction: column; height: 100%; }
+.gc-trace[data-fill] .gc-trace-plot { flex: 1; min-height: 6rem; }
+.gc-trace figcaption { display: flex; align-items: baseline; gap: 1.25rem; margin-bottom: 0.375rem; }
+.gc-trace figcaption .gc-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gc-trace-now { flex-shrink: 0; font-family: var(--gc-mono); font-variant-numeric: tabular-nums; }
+.gc-trace-now > span { margin-right: 0.5em; color: var(--gc-quiet); font-family: var(--gc-font); font-size: 0.875rem; }
+.gc-trace-goal { flex-shrink: 0; color: var(--gc-quiet); font-family: var(--gc-mono); font-size: 0.875rem; }
+.gc-trace-goal::before { display: inline-block; width: 1.25rem; margin-right: 0.5rem; vertical-align: middle; border-top: var(--gc-hair) dashed var(--gc-text); content: ""; }
+.gc-trace-plot { position: relative; }
+.gc-trace svg { display: block; width: 100%; height: 100%; }
+.gc-trace :is(line, polyline) { fill: none; stroke-width: var(--gc-hair); vector-effect: non-scaling-stroke; }
+.gc-trace polygon { fill: color-mix(in srgb, var(--gc-light) 18%, var(--gc-card)); }
+.gc-trace polyline { stroke: var(--gc-light); stroke-width: calc(1.75 * var(--gc-hair)); stroke-linejoin: round; }
+.gc-trace-zero { stroke: color-mix(in srgb, var(--gc-light) 50%, var(--gc-card)); }
+.gc-trace-limit { stroke: color-mix(in srgb, var(--gc-light) 28%, var(--gc-card)); stroke-dasharray: 3 4; }
+.gc-trace-target { stroke: var(--gc-text); stroke-dasharray: 8 5; }
+.gc-trace-top {
+  position: absolute;
+  top: 0.25rem;
+  left: 0;
+  padding-right: 0.375rem;
+  background: var(--gc-card);
+  color: var(--gc-quiet);
+  font-family: var(--gc-mono);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+}
+.gc-trace-top[data-at="base"] { top: auto; bottom: 0.25rem; padding-left: 0.375rem; background: none; }
+
+.gc-clock { display: flex; align-items: center; gap: 1rem; color: var(--gc-light); font-family: var(--gc-mono); font-weight: 300; }
+.gc-clock .gc-flip { font-size: 3.5rem; line-height: 1; letter-spacing: -0.03em; }
+.gc-clock-period { align-self: flex-end; margin: 0 0 0.35rem -0.375rem; color: var(--gc-quiet); font-size: 1.375rem; line-height: 1; }
+.gc-dial { position: relative; display: block; flex-shrink: 0; }
+.gc-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gc-dial line { stroke: color-mix(in srgb, var(--gc-light) 22%, var(--gc-card)); stroke-width: 1.6; }
+.gc-dial line[data-on] { stroke: var(--gc-light); }
+.gc-dial circle { fill: none; stroke: color-mix(in srgb, var(--gc-light) 65%, var(--gc-card)); stroke-width: 1.5; stroke-dasharray: 25 8; }
+.gc-dial text { fill: var(--gc-text); font-family: var(--gc-mono); font-size: 25px; font-weight: 400; text-anchor: middle; }
+
+/* ---- the picked row ------------------------------------------------------------------------------- */
+
+.gc-list { margin: 0; padding: 0; list-style: none; }
+.gc-list > li { display: flex; align-items: center; gap: 0.75rem; min-width: 0; padding: 0.1875rem 0; }
+.gc-list > .gc-list-more { color: var(--gc-quiet); font-size: 0.875rem; }
+.gc-pick { position: relative; overflow: hidden; }
+.gc-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--gc-row);
+  padding: 0 0.875rem;
+  cursor: pointer;
+}
+.gc-row-title { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gc-row-sub { flex: 0 2 auto; overflow: hidden; color: var(--gc-quiet); font-size: 0.875rem; text-overflow: ellipsis; white-space: nowrap; }
+.gc-row-value { flex-shrink: 0; margin-left: auto; color: var(--gc-quiet); font-family: var(--gc-mono); font-size: 0.875rem; }
+.gc-row-value[data-tone="warn"] { color: var(--gc-warn); }
+.gc-row-value[data-tone="down"] { color: var(--gc-down); }
+.gc-pick-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--gc-row);
+  overflow: hidden;
+  background: var(--gc-light);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  pointer-events: none;
+}
+.gc-pick-bar .gc-row,
+.gc-pick-bar .gc-row > * { --ink: var(--gc-on-light); color: var(--gc-on-light); }
+.gc-pick-bar .gc-mark[data-tone="warn"] svg { stroke: var(--gc-on-light); }
+/* The row is light already: the ring round the list says where the keys go. */
+.gc .gc-pick:focus-visible { outline: 1px solid var(--gc-quiet); outline-offset: -1px; }
+
+/* ---- the board ------------------------------------------------------------------------------------ */
+
+.gc-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 20rem;
+  overflow: clip;
+  container: gc-stage / inline-size;
+}
+.gc-full > .gc-stage { flex: 1; min-height: 0; }
+.gc-board {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--gc-columns), minmax(0, 1fr));
+  grid-template-rows: var(--gc-rows, none);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--gc-gap);
+}
+.gc-board[data-covered] { visibility: hidden; }
+.gc-home {
+  display: grid;
+  grid-column: span var(--gc-span);
+  grid-row: span var(--gc-row-span);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+.gc-home[data-opens] { cursor: pointer; }
+.gc-home[data-opens]:hover > .gc-frame[data-tone="idle"] { --edge: color-mix(in srgb, var(--gc-light) 45%, var(--gc-card)); }
+.gc-overlay { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.gc-layer { position: absolute; inset: 0; pointer-events: auto; }
+.gc-layer:focus { outline: none; }
+.gc-layer > .gc-panel { height: 100%; zoom: var(--gc-zoom); }
+.gc-layer .gc-panel-body { clip-path: inset(0); }
+.gc-light { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; }
+.gc-light path { fill: var(--gc-hull); }
+
+/* Less room: as many beside each other as there is room for, each row filled, and the board scrolls. A board that has few
+   columns to begin with waits until it is as narrow as a phone. */
+@container gc-stage (max-width: 64rem) {
+  .gc-board[data-fine] { display: flex; flex-wrap: wrap; align-content: flex-start; overflow-y: auto; }
+  .gc-board[data-fine] > .gc-home { flex: var(--gc-span) 1 min(100%, max(22rem, var(--gc-span) / var(--gc-columns) * 100% - var(--gc-gap))); min-height: 14rem; }
+}
+@container gc-stage (max-width: 42rem) {
+  .gc-board { display: flex; flex-wrap: wrap; align-content: flex-start; overflow-y: auto; }
+  .gc-board > .gc-home, .gc-board[data-fine] > .gc-home { flex: 1 1 100%; min-height: 0; }
+  .gc-layer > .gc-panel { zoom: 1; }
+  .gc-split { grid-template-columns: minmax(0, 1fr); }
+  .gc-facts { grid-template-columns: repeat(min(2, var(--gc-columns, 3)), minmax(0, 1fr)); }
+}
+@media (max-width: 64rem) {
+  .gc-bar > * { padding-inline: 1rem; }
+  .gc-clock .gc-flip { font-size: 2.5rem; }
+}
+@media (max-width: 42rem) {
+  .gc-full { padding: 0.75rem; }
+  .gc-bar { flex-wrap: wrap; min-height: 0; }
+  .gc-bar > * { flex: 1 0 100%; }
+  .gc-bar > * + * { border-inline-start: 0; }
+  .gc-split { grid-template-columns: minmax(0, 1fr); }
+  .gc-facts { grid-template-columns: repeat(min(2, var(--gc-columns, 3)), minmax(0, 1fr)); }
+}
+
+/* ---- an alert ------------------------------------------------------------------------------------- */
+
+.gc-alert-place { position: fixed; z-index: 1000; inset: 0; display: grid; padding: 1rem; pointer-events: none; place-items: center; }
+.gc-alert { --gc-cut: 1.25rem; width: min(42rem, 100%); pointer-events: auto; }
+.gc-alert-head { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 1.75rem 0.625rem 1.25rem; border-bottom: var(--gc-hair) solid var(--gc-line); }
+.gc-alert-head strong { overflow: hidden; font-size: 1.125rem; font-weight: 500; letter-spacing: 0.04em; text-overflow: ellipsis; white-space: nowrap; }
+.gc-alert[data-tone="warn"] strong { color: var(--gc-warn); }
+.gc-alert[data-tone="down"] strong { color: var(--gc-down); }
+.gc-alert-source { overflow: hidden; color: var(--gc-quiet); text-overflow: ellipsis; white-space: nowrap; }
+.gc-alert-head .gc-back { margin-left: auto; }
+.gc-alert-body { padding: 1.25rem 1.75rem 1.5rem 1.25rem; font-size: 1.25rem; }
+
+/* ---- starting up ---------------------------------------------------------------------------------- */
+
+.gc-boot { position: relative; display: grid; min-height: 20rem; overflow: hidden; place-items: center; }
+.gc-full > .gc-boot { flex: 1; min-height: 0; }
+.gc-boot > * { grid-area: 1 / 1; }
+.gc-boot-log { align-self: end; justify-self: start; color: var(--gc-quiet); font-family: var(--gc-mono); font-size: 0.875rem; line-height: 1.6; }
+.gc-boot-log > :last-child { color: var(--gc-light); }
+.gc-boot-title { padding-left: 0.32em; color: var(--gc-light); font-size: clamp(2rem, 7vw, 6rem); font-weight: 500; letter-spacing: 0.32em; line-height: 1.2; text-align: center; text-transform: uppercase; }
+.gc-boot-frame { position: absolute; inset: 0; display: grid; place-items: center; }
+.gc-boot-greeting { color: var(--gc-light); font-size: clamp(1.5rem, 3.5vw, 2.75rem); text-align: center; }
+
+/* ---- motion ---------------------------------------------------------------------------------------
+   One thing moves at a time, on one curve, and ends exactly where it belongs. Nothing fades and nothing shows through
+   something else: what arrives is uncovered. The board's own moves are in board-motion.ts. All of it stops for anyone
+   who asks their system for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes gc-arrive {
+    from { clip-path: inset(0 0 100% 0); transform: translateY(10px); }
+    to { clip-path: inset(0); transform: none; }
+  }
+  @keyframes gc-print {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes gc-leave { to { clip-path: inset(0 0 100% 0); } }
+  @keyframes gc-turn { to { rotate: 1turn; } }
+
+  /* The board comes on panel by panel; board.tsx plays a sound with each. */
+  .gc-home { animation: gc-arrive 0.8s var(--gc-settle) backwards; }
+  .gc-home:nth-child(2) { animation-delay: 0.07s; }
+  .gc-home:nth-child(3) { animation-delay: 0.14s; }
+  .gc-home:nth-child(4) { animation-delay: 0.21s; }
+  .gc-home:nth-child(5) { animation-delay: 0.28s; }
+  .gc-home:nth-child(6) { animation-delay: 0.35s; }
+  .gc-home:nth-child(7) { animation-delay: 0.42s; }
+  .gc-home:nth-child(8) { animation-delay: 0.49s; }
+  .gc-home:nth-child(9) { animation-delay: 0.56s; }
+  .gc-home:nth-child(10) { animation-delay: 0.63s; }
+  .gc-home:nth-child(11) { animation-delay: 0.7s; }
+  .gc-home:nth-child(n + 12) { animation-delay: 0.77s; }
+
+  /* What is in a panel comes on once the panel is on its way, and is put away before it goes back. */
+  .gc-layer[data-came="open"] .gc-panel-body { animation: gc-arrive 0.55s var(--gc-settle) 0.12s backwards; }
+  .gc-layer .gc-panel-body { transition: clip-path 0.24s cubic-bezier(0.5, 0, 0.8, 0.4); }
+  .gc-layer[data-leaving] .gc-panel-body { animation: none; clip-path: inset(0 0 100% 0); }
+
+  .gc-pick-rows,
+  .gc-pick-bar { transition: transform 0.32s var(--gc-glide); }
+
+  @keyframes gc-flip { from { clip-path: inset(0 0 100% 0); transform: translateY(18%); } to { clip-path: inset(0); transform: none; } }
+  .gc-flip > span { animation: gc-flip 0.6s var(--gc-settle) both; }
+
+  @keyframes gc-charge { from { stroke-dasharray: 0 100; } }
+  .gc-ring { animation: gc-charge 1s var(--gc-settle) 0.3s backwards; transition: stroke-dasharray 0.6s var(--gc-settle); }
+  .gc-meter-track > div { animation: gc-print 1s var(--gc-settle) 0.3s backwards; transition: width 0.6s var(--gc-settle); }
+  .gc-trace svg { animation: gc-print 0.8s var(--gc-settle) 0.2s backwards; }
+  .gc-dial-ring { animation: gc-turn 60s linear infinite; }
+  .gc-mark[data-tone="warn"] svg { animation: gc-turn 5s linear infinite; }
+
+  .gc-alert { animation: gc-alert 0.55s var(--gc-settle) backwards; }
+  @keyframes gc-alert {
+    from { clip-path: polygon(0 0, calc(100% - var(--gc-cut)) 0, 100% 0, 100% 0, var(--gc-cut) 0, 0 0); transform: translateY(20px); }
+  }
+  .gc-alert[data-leaving] { animation: gc-alert-out 0.3s cubic-bezier(0.5, 0, 0.8, 0.4) forwards; }
+  @keyframes gc-alert-out {
+    to { clip-path: polygon(0 0, calc(100% - var(--gc-cut)) 0, 100% 0, 100% 0, var(--gc-cut) 0, 0 0); }
+  }
+
+  .gc-boot-log > div { animation: gc-print 0.3s var(--gc-settle) backwards; }
+  @keyframes gc-part { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
+  .gc-boot-title,
+  .gc-boot-greeting { animation: gc-part calc(var(--gc-pace, 1) * 0.7s) var(--gc-settle) backwards; }
+  /* A point, a line, a frame. */
+  @keyframes gc-unfold {
+    0% { --edge: var(--gc-light); inset: calc(50% - 1px) 50%; animation-timing-function: var(--gc-settle); }
+    42% { --edge: var(--gc-light); inset: calc(50% - 1px) 0; animation-timing-function: var(--gc-settle); }
+    100% { inset: 0; }
+  }
+  .gc-boot-frame { animation: gc-unfold calc(var(--gc-pace, 1) * 0.85s) backwards; }
+}
+
+/* Many small marks close together: none of them turns. */
+.gc :is(.gc-read, .gc-time) .gc-mark svg { animation: none; }
+
+/* ---- the globe ------------------------------------------------------------------------------------ */
+
+.gc-globe { position: relative; min-width: 0; font-size: 0.8125rem; }
+.gc-globe[data-fill] { height: 100%; min-height: 18rem; }
+.gc-globe canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.gc-globe-keys { position: absolute; inset: 0; }
+
+/* ---- the timeline --------------------------------------------------------------------------------- */
+
+/* From the top: the picked item, rows of labels, the scale (1.625rem of times under the line), rows of bars. */
+.gc-time {
+  --gc-under: calc(var(--gc-bars, 0px) + 1.75rem);
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  overflow: clip;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+/* The picked item is lit already: the ring says where the keys go. */
+.gc .gc-time:focus-visible { outline: 1px solid var(--gc-quiet); outline-offset: 0.25rem; }
+.gc-time[data-fill] { height: 100%; min-height: 11rem; }
+.gc-time-strip { --gc-under: calc(var(--gc-bars) + 1.75rem); position: absolute; inset: 0; }
+.gc-time-strip > * { position: absolute; }
+
+.gc-time-tick { bottom: calc(var(--gc-under) - 0.3125rem); width: var(--gc-hair); height: 0.3125rem; background: color-mix(in srgb, var(--gc-light) 34%, var(--gc-card)); }
+.gc-time-tick[data-kind] { bottom: 0; height: auto; top: 0; background: color-mix(in srgb, var(--gc-light) 9%, var(--gc-card)); }
+.gc-time-tick span {
+  position: absolute;
+  bottom: calc(var(--gc-under) - 1.5rem);
+  left: 0.375rem;
+  color: var(--gc-quiet);
+  font-family: var(--gc-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.gc-time-tick:is([data-kind="day"], [data-kind="year"]) { background: color-mix(in srgb, var(--gc-light) 24%, var(--gc-card)); }
+.gc-time-tick:is([data-kind="day"], [data-kind="year"]) span { color: var(--gc-text); }
+
+.gc-time-line { bottom: var(--gc-under); height: var(--gc-hair); background: color-mix(in srgb, var(--gc-light) 40%, var(--gc-card)); }
+/* What has passed is drawn solid. */
+.gc-time-past { bottom: calc(var(--gc-under) - 0.5 * var(--gc-hair)); width: 400%; height: calc(2 * var(--gc-hair)); margin-left: -400%; background: var(--gc-light); }
+
+.gc-time-event { bottom: var(--gc-under); width: 0; }
+.gc-time-event > i { position: absolute; bottom: 0.25rem; left: 0; width: var(--gc-hair); background: color-mix(in srgb, var(--gc-light) 38%, var(--gc-card)); }
+.gc-time-event > span {
+  position: absolute;
+  left: -2px;
+  max-width: 14rem;
+  overflow: hidden;
+  padding-right: 2px;
+  background: var(--gc-card);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gc-time-event > span[data-left] { right: -2px; left: auto; }
+.gc-time-event[data-tone="idle"] > span { color: var(--gc-quiet); }
+.gc-time-event[data-tone="warn"] > span { color: var(--gc-warn); }
+.gc-time-event[data-tone="down"] > span { color: var(--gc-down); }
+/* The mark sits on the line, dark round it so that it stands clear. */
+.gc-time-event > :is(b, .gc-mark) {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--gc-card);
+  box-shadow: 0 0 0 0.1875rem var(--gc-card);
+  translate: -50% 50%;
+}
+.gc-time-event > .gc-mark { width: 0.6875rem; height: 0.6875rem; border-radius: 50%; }
+.gc-time .gc-time-event > b {
+  --ink: var(--gc-light);
+  min-width: 1.125rem;
+  padding: 0 0.25rem;
+  background: var(--ink);
+  color: var(--gc-on-light);
+  font-family: var(--gc-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.0625rem;
+  text-align: center;
+}
+.gc-time .gc-time-event[data-tone="warn"] > b { --ink: var(--gc-warn); }
+.gc-time .gc-time-event[data-tone="down"] > b { --ink: var(--gc-down); }
+.gc-time .gc-time-event[data-tone="idle"] > b { --ink: var(--gc-quiet); }
+
+.gc-time-bar { --ink: var(--gc-light); height: 1.3125rem; color: var(--gc-text); }
+/* Brighter as far as it has got. */
+.gc-time-bar::before {
+  --in: min(0.3125rem, 40%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, color-mix(in srgb, var(--ink) 34%, var(--gc-card)) var(--gc-done), color-mix(in srgb, var(--ink) 15%, var(--gc-card)) var(--gc-done));
+  clip-path: polygon(0 0, calc(100% - var(--in)) 0, 100% 0.3125rem, 100% 100%, var(--in) 100%, 0 calc(100% - 0.3125rem));
+}
+.gc-time-bar[data-tone="warn"] { --ink: var(--gc-warn); }
+.gc-time-bar[data-tone="down"] { --ink: var(--gc-down); }
+.gc-time-bar[data-tone="idle"] { --ink: var(--gc-quiet); color: var(--gc-quiet); }
+.gc-time-bar > span { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 0.375rem; height: 100%; padding: 0 0.5rem; white-space: nowrap; }
+.gc-time-bar > span > span:last-child { max-width: 13.75rem; overflow: hidden; text-overflow: ellipsis; }
+.gc-time-bar:not([data-words="in"]) > span { background: var(--gc-card); }
+.gc-time-bar[data-words="after"] > span { left: 100%; }
+.gc-time-bar[data-words="before"] > span { right: 100%; left: auto; }
+.gc-time-bar[data-lit]::before { background: var(--gc-light); }
+.gc-time-bar[data-lit][data-words="in"] { color: var(--gc-on-light); }
+.gc-time-bar[data-lit][data-words="in"] .gc-mark { --ink: var(--gc-on-light); }
+.gc-time-bar[data-lit][data-words="in"] .gc-mark svg { stroke: var(--gc-on-light); }
+.gc-time[data-picks] :is(.gc-time-event > *, .gc-time-bar) { cursor: pointer; }
+
+/* These two are as wide as the strip and moved by a share of themselves, so a move is only a transform. */
+.gc-time-now, .gc-time-pick { inset: 0; pointer-events: none; }
+.gc-time-now > i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--gc-hair); background: var(--gc-light); }
+.gc-time-now > span {
+  position: absolute;
+  bottom: calc(var(--gc-under) - 1.625rem);
+  left: 0;
+  padding: 1px 0.375rem;
+  background: var(--gc-card);
+  color: var(--gc-light);
+  font-family: var(--gc-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px var(--gc-light);
+  white-space: nowrap;
+  translate: -50%;
+}
+.gc-time-pick > i { position: absolute; top: 1.75rem; bottom: calc(var(--gc-under) + 0.5625rem); left: 0; width: var(--gc-hair); background: var(--gc-light); }
+.gc-time-pick > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 1.75rem;
+  padding: 0 0.875rem;
+  background: var(--gc-light);
+  clip-path: polygon(0 0, calc(100% - 0.4375rem) 0, 100% 0.4375rem, 100% 100%, 0.4375rem 100%, 0 calc(100% - 0.4375rem));
+  color: var(--gc-on-light);
+  white-space: nowrap;
+}
+.gc-time-pick .gc-mark { --ink: var(--gc-on-light); }
+.gc-time-pick .gc-mark svg { stroke: var(--gc-on-light); }
+.gc-time-pick span:not(.gc-mark) { font-family: var(--gc-mono); font-size: 0.8125rem; }
+.gc-time-pick strong { font-weight: 500; }
+.gc-time-pick em { overflow: hidden; min-width: 0; font-style: normal; text-overflow: ellipsis; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gc-time-strip,
+  .gc-time-now,
+  .gc-time-pick,
+  .gc-time-pick > div,
+  .gc-time-bar > span { transition: transform 0.42s var(--gc-glide); }
+}
+
+/* ---- the readout ---------------------------------------------------------------------------------- */
+
+.gc-read { --gc-row: 2.5625rem; min-width: 0; }
+.gc-read dl {
+  display: grid;
+  grid-auto-rows: var(--gc-row);
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--gc-cell), 100%), 1fr));
+  gap: 0 1rem;
+  margin: 0;
+}
+/* As many whole rows as there is room for. Where the parent has no height of its own, as in a board on a phone, all. */
+.gc-read[data-fill] { height: 100%; }
+.gc-read[data-fill] dl { overflow: hidden; overflow: clip; max-height: 100%; max-height: max(var(--gc-row), round(down, 100%, var(--gc-row))); }
+.gc-read dl > div { position: relative; min-width: 0; padding: 0.25rem 0 0; border-bottom: var(--gc-hair) solid color-mix(in srgb, var(--gc-light) 14%, var(--gc-card)); }
+.gc-read dt {
+  overflow: hidden;
+  color: var(--gc-quiet);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.gc-read dd {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3125rem;
+  margin: 0;
+  font-family: var(--gc-mono);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.gc-read dd > span:first-of-type { overflow: hidden; overflow: clip; min-width: 0; text-overflow: ellipsis; }
+.gc-read-unit { color: var(--gc-quiet); font-size: 0.75rem; }
+.gc-read dd .gc-mark { width: 0.5625rem; height: 0.5625rem; margin-left: auto; }
+.gc-read [data-tone="idle"] dd { color: var(--gc-quiet); }
+.gc-read [data-tone="warn"] dd { color: var(--gc-warn); }
+.gc-read [data-tone="down"] dd { color: var(--gc-down); }
+
+/* A change draws the rule under a value in light, and the light goes back as the change gets old: a short line is an
+   old change. It grows the way the value went, from the left when it rose and from the right when it fell. */
+.gc-read-fresh { position: absolute; right: 0; bottom: calc(-1 * var(--gc-hair)); left: 0; height: var(--gc-hair); background: var(--gc-light); transform: scaleX(0); transform-origin: left; }
+.gc-read-fresh[data-way="down"] { transform-origin: right; }
+[data-tone="warn"] > .gc-read-fresh { background: var(--gc-warn); }
+[data-tone="down"] > .gc-read-fresh { background: var(--gc-down); }
+@keyframes gc-fresh-still { from, to { transform: none; } }
+.gc-read-fresh { animation: gc-fresh-still var(--gc-hold); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes gc-fresh {
+    from { transform: scaleX(0); animation-timing-function: var(--gc-settle); }
+    9% { transform: none; animation-timing-function: linear; }
+    to { transform: scaleX(0); }
+  }
+  .gc-read-fresh { animation-name: gc-fresh; }
+}

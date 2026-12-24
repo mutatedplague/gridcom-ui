@@ -1,0 +1,1896 @@
+# Gridcom UI
+
+> React components for sci-fi interfaces: panels with cut corners that grow to full screen, a globe, a timeline, rings, meters, traces, and sounds made in code. For dashboards, wall displays, control rooms and game menus. React 19, one stylesheet, no Tailwind or Next.js needed.
+
+## Gridcom UI: rules for agents
+
+You are building with `gridcom-ui`, React components for sci-fi interfaces. These files belong to the installed version, so trust them over what you remember. In an installed package they are in `node_modules/gridcom-ui/`:
+
+- `docs/start.md`: read this first. Setup, a whole small app, how a screen is put together.
+- `docs/<component>.md`: read the page of each component before you use it. Props, a complete example, mistakes to avoid.
+- `llms.txt`: the list of pages. `llms-full.txt`: all of them in one file.
+
+### Always
+
+1. Import `"gridcom-ui/styles.css"` once, and `"gridcom-ui/fonts.css"` for the intended look.
+2. Put one `<Gridcom>` round everything. Without it there are no colours, no sounds and no alerts.
+3. For a dashboard, use `<Board>` with `<BoardPanel>`s. Give each an `id`, a short `title`, a `span` (the spans in a row add up to 12), and a `detail` for when it is open.
+4. Before you set `rows`, add up what goes in each panel with the table "What fits" in `docs/board.md`. A panel that is too low scrolls, and on a wall nobody scrolls.
+5. On the board show the short version (`List`, `Meter`, `Rings`, `Trace`). In `detail` show the long one (`Split` with a `PickList` and `Facts`, a `Trace` with `height="fill"`).
+6. Set `tone` only for its meaning: `"warn"` is look at this, `"down"` is something is wrong. Everything else stays in the theme's one light colour.
+7. For your own parts use the variables `--gc-light`, `--gc-text`, `--gc-quiet`, `--gc-line`, `--gc-card`, `--gc-mono`, and never a fixed colour.
+8. Put `<SoundControl>` where the user can reach it. Sound is off until they turn it on.
+
+### Never
+
+- No glow, gradient, blur, shimmer, scan lines or see-through fades. No rounded corners. No coloured bar down the left side of a row or a card. This look is thin lines, one light colour, and calm.
+- No animation of your own for opening, closing, picking or counting: the components have it, in step with their sounds.
+- No `PickList`, buttons or forms on the board itself: a press on a panel opens it. They go in `detail`; a button for the whole screen goes in the `Bar`. (`Globe` and `Timeline` may be used on the board.)
+- No high-is-good percentage (battery, tank, score) in `Meter` or `Rings` without your own `tone`: they turn amber from 75 and red from 90.
+- No props you have not seen in the docs. TypeScript is right when it disagrees with you.
+
+### Which component
+
+| To show | Use |
+|---|---|
+| a whole screen | `Gridcom`, `Bar`, `Board`, `BoardPanel` |
+| things with a state, to read | `List` |
+| things to choose from | `PickList` in a `Split` |
+| labelled values about one thing | `Facts` |
+| how full, how close to a limit | `Meter`, or `Rings` for up to four that belong together |
+| several things with a big number each: tanks, rooms, machines | cells of `Mark`, `Ticker big` and `Meter` in one panel, or a `Readout` for each when there are four readings or more: see `docs/board.md` |
+| the last minutes or hours of a reading | `Trace`, with `min`, `max` and `target` for a temperature |
+| many small values at once | `Readout` |
+| places in the world, links between them | `Globe` |
+| what happens when, today | `Timeline` |
+| one big number | `Ticker` with `big` |
+| a state in a line of text | `Mark` |
+| news that cannot wait, a question | `Alert` |
+| a start-up sequence | `Boot` |
+| the time | `Clock` |
+| a key of a macro keypad | `KeyFace` |
+
+### In your project
+
+So that agents find these files, add this to the `AGENTS.md` (or `CLAUDE.md`) at the root of your project:
+
+```md
+## Gridcom UI
+
+The interface is made with `gridcom-ui`. Before you write or change any of it, read `node_modules/gridcom-ui/AGENTS.md`, then the page in `node_modules/gridcom-ui/docs/` of each component you use.
+```
+
+## Start
+
+Gridcom UI is a set of React components for sci-fi interfaces: dashboards, wall displays, control rooms, game menus.
+
+### Set up
+
+It is not on npm yet. Until it is, make the package from the repository, in the folder above your project:
+
+```bash
+git clone https://github.com/mutatedplague/gridcom-ui
+cd gridcom-ui
+npm install
+npm run build -w gridcom-ui
+npm pack -w gridcom-ui
+```
+
+That makes `gridcom-ui-0.1.0.tgz`. Install it in your project:
+
+```bash
+npm install ../gridcom-ui/gridcom-ui-0.1.0.tgz
+```
+
+It needs React 19. It does not need Tailwind, Next.js or a plugin for your bundler.
+
+Import the stylesheet once, anywhere in the app. Without it nothing has a shape or a colour. The fonts are optional; import them too for the intended look.
+
+```ts
+import "gridcom-ui/styles.css";
+import "gridcom-ui/fonts.css";
+```
+
+Put `body { margin: 0; background: #050608; }` in the page, so nothing flashes white before React starts.
+
+### A whole screen
+
+This is a complete app. Copy it, then change the readings.
+
+```tsx
+import "gridcom-ui/styles.css";
+import "gridcom-ui/fonts.css";
+import { Bar, Board, BoardPanel, Clock, Facts, Gridcom, type Item, List, Mark, Meter, PickList, Rings, SoundControl, Split, Trace } from "gridcom-ui";
+import { useState } from "react";
+
+const pumps: Item[] = [
+  { id: "p1", title: "Pump 1", value: "2,140 l/min", tone: "ok" },
+  { id: "p2", title: "Pump 2", sub: "running hot", value: "1,960 l/min", tone: "warn" },
+  { id: "p3", title: "Pump 3", value: "stopped", tone: "down" },
+];
+
+export default function App() {
+  const [pump, setPump] = useState("p2");
+  const picked = pumps.find((p) => p.id === pump);
+  return (
+    <Gridcom>
+      <Bar>
+        <Clock />
+        <div style={{ flexGrow: 1 }}>
+          <h1>North waterworks</h1>
+          <span><Mark tone="down" label="" /> Pump 3 has stopped</span>
+        </div>
+        <SoundControl />
+      </Bar>
+      <Board rows="3fr 2fr">
+        <BoardPanel
+          id="pumps"
+          title="Pumps"
+          span={7}
+          tone="down"
+          detail={
+            <Split>
+              <PickList label="Pumps" items={pumps} pick={pump} onPick={setPump} />
+              <Facts columns={2} facts={[{ label: "Pump", value: picked?.title }, { label: "Flow", value: picked?.value, tone: picked?.tone }]} />
+            </Split>
+          }
+        >
+          <List items={pumps} />
+        </BoardPanel>
+        <BoardPanel id="tank" title="Tank" span={5}>
+          <Meter label="Level" percent={62} sub="310 of 500 m³" />
+        </BoardPanel>
+        <BoardPanel id="flow" title="Flow" span={8}>
+          <Trace label="Last hour" points={[31, 34, 40, 38, 45, 52, 49, 57, 61, 58]} format={(n) => `${n.toFixed(0)} m³/h`} height="fill" />
+        </BoardPanel>
+        <BoardPanel id="power" title="Power" span={4}>
+          <Rings readings={[{ label: "Mains", percent: 48 }, { label: "Battery", percent: 91, tone: "ok" }]} />
+        </BoardPanel>
+      </Board>
+    </Gridcom>
+  );
+}
+```
+
+### How a screen is put together
+
+```text
+<Gridcom>            once, round everything: theme, background, sound
+  <Boot>             optional: a start-up sequence, then what is in it
+    <Bar>            optional: a band along the top
+    <Board>          takes the height that is left
+      <BoardPanel>   as many as fit; each grows to the whole board when pressed
+  <Alert>            anywhere inside <Gridcom>; it comes up over everything
+```
+
+- On the board a panel shows the short version: a `List`, one `Meter`, a `Trace`. Its `detail` is the long version: a `PickList` beside `Facts` in a `Split`, or the same `Trace` with `height="fill"`.
+- The name in the `Bar` is the page's `<h1>`, and looks right by itself. Put a `<main>` round `<Gridcom>`, so a screen reader finds the screen.
+- The spans of the panels in one row add up to `columns`, which is 12. There are as many rows as the panels need, unless you set `rows`.
+- `<Gridcom>` fills the window. To use the components in a part of a page, set `full={false}` and give each `<Board>` a height.
+
+### What the colours mean
+
+Everything is drawn in one light colour. Another colour always says something, and it is set with `tone`:
+
+| `tone` | Means | Looks |
+|---|---|---|
+| `"ok"` | fine | the theme's light |
+| `"warn"` | look at this | amber (blue in the gold theme) |
+| `"down"` | something is wrong | red |
+| `"idle"` | off, or nothing to say | grey |
+
+The type is exported: `import type { Tone } from "gridcom-ui"`. In the gold theme "look at this" is blue, because amber would not stand out. Blue says nothing about cold there; when something is too warm, say it in words or use `"down"`.
+
+`Meter` and `Rings` choose their own tone from the percentage: amber from 75, red from 90. Set `warnAt` and `downAt`, or `tone` when high is good, as with a battery.
+
+### Your own parts
+
+Use the theme's variables, so your parts follow the theme:
+
+| Variable | For |
+|---|---|
+| `--gc-light` | lines and shapes that matter, big numbers |
+| `--gc-on-light` | letters on top of `--gc-light` |
+| `--gc-text` | ordinary text |
+| `--gc-quiet` | labels, secondary text |
+| `--gc-warn`, `--gc-down` | only for their meaning |
+| `--gc-line` | borders and rules |
+| `--gc-card`, `--gc-hull` | inside a panel, behind everything |
+| `--gc-font`, `--gc-mono` | words, readings |
+
+The class `gc-label` makes the small quiet capitals that go over a reading. Set numbers in `--gc-mono`.
+
+To keep the look: one light colour on near-black, thin lines, one thing moving at a time. No glow, no gradients, no shimmer, no text that fades, no rounded corners, no coloured bar down the left side of a row or a card. A picked thing is filled with light.
+
+### Big screens
+
+A page that has both ordinary parts and a full-window Gridcom screen, or an app where only one page is one, keeps its other pages as they are with `:has()`:
+
+```css
+html:has(.gc-full) { font-size: clamp(100%, 1.05vw, 250%); }
+body:has(.gc-full) { margin: 0; background: #050608; }
+```
+
+Everything grows with the page's letter size, also what you give in pixels, such as `rowHeight` or `size`: those are pixels at the normal size of 16. So one line fits a screen to a wall or a television:
+
+```css
+html { font-size: clamp(100%, 1.05vw, 250%); }
+```
+
+### Next.js
+
+The components work in the App Router. Import the two stylesheets in `app/layout.tsx`, or with Tailwind in its stylesheet, as below: one or the other. A file that uses state, or that passes a function (`format`, `onPick`, `onOpenChange`), needs `"use client"` at the top; that is nearly every screen. `Clock` is empty on the server and fills in when the page runs, so it causes no mismatch. `createTheme` works in a server component too.
+
+A screen that shows this moment, with today's plan, live readings or a remembered setting, has nothing true to say on a server: the page may have been built last week, in another time zone. Let the browser draw it, and dates, `Date.now()` and `localStorage` work as usual in it:
+
+```jsx
+// app/page.jsx, with the whole screen in app/screen.jsx
+"use client";
+import dynamic from "next/dynamic";
+
+const Screen = dynamic(() => import("./screen"), { ssr: false });
+
+export default function Page() {
+  return <Screen />;
+}
+```
+
+### Tailwind
+
+Put the stylesheet in a layer, so Tailwind's classes can change what it sets:
+
+```css
+@import "tailwindcss";
+@import "gridcom-ui/styles.css" layer(components);
+@import "gridcom-ui/fonts.css";
+```
+
+Then leave out both imports in the code.
+
+### One component, as source
+
+Those who would rather have the source in their own project can copy single components with shadcn. The demo site serves them as `/r/<component>.json`. There is no public demo site yet, so this address works only while the demo runs on your own computer: in the cloned repository, `npm run docs` and then `npm run dev`. Then, in your project:
+
+```bash
+npx shadcn@latest add http://localhost:5199/r/board.json
+```
+
+The files land in `components/gridcom/`, each component with everything it needs. Import from there in place of `"gridcom-ui"`: `import { Board, BoardPanel } from "@/components/gridcom/board"`. `/r/all.json` has everything. Use one way or the other, not both: a `Board` from the package does not know a `Gridcom` that was copied.
+
+### Less motion
+
+When someone's system asks for less motion, everything appears at its end at once. You have nothing to set. `useReducedMotion()` tells your own parts.
+
+## Gridcom and themes
+
+`<Gridcom>` goes once round everything else. It sets the theme, draws the background, and holds the sound setting.
+
+Three themes come with it: `"white"` (the default), `"gold"` and `"blue"`. `createTheme` makes one from a single colour.
+
+### Example
+
+```tsx
+import { Button, createTheme, Gridcom, Meter, Panel, type Theme, type ThemeName } from "gridcom-ui";
+import { useState } from "react";
+
+const mine = createTheme({ light: "#7dffb0" });
+const choices: Record<string, ThemeName | Theme> = { white: "white", gold: "gold", blue: "blue", mine };
+
+export default function ThemeExample() {
+  const [name, setName] = useState("mine");
+  return (
+    <Gridcom full={false} theme={choices[name]} style={{ padding: 20 }}>
+      <Panel title="Theme" aside={name}>
+        <Meter label="Load" percent={62} />
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
+          {Object.keys(choices).map((n) => (
+            <Button key={n} lit={n === name} onClick={() => setName(n)}>{n}</Button>
+          ))}
+        </div>
+      </Panel>
+    </Gridcom>
+  );
+}
+```
+
+### Props
+
+It also takes every prop of a `div`.
+
+```ts
+interface GridcomProps extends ComponentProps<"div"> {
+  /** "white", "gold", "blue", or a theme from `createTheme({ light: "#7dffb0" })`. @default "white" */
+  theme?: ThemeName | Theme;
+  /** Fills the window and stacks its children, so a `Board` takes the height that is left. Set to false to use it inside a page. @default true */
+  full?: boolean;
+  /** The faint grid behind everything. @default true */
+  grid?: boolean;
+  /** Start with sound on. Browsers still wait for the first click or key press. @default false */
+  defaultSound?: boolean;
+  /** 0 to 1. @default 0.5 */
+  defaultVolume?: number;
+  /** Called when the user changes the sound, to remember it. */
+  onSoundChange?: (sound: { on: boolean; volume: number }) => void;
+}
+```
+
+### A theme of your own
+
+`createTheme({ light: "#7dffb0" })` works out the other nine colours from `light`. Pass any of them to set it yourself.
+
+```ts
+/** Every colour of the library, as #rrggbb. */
+interface Theme {
+  /** Behind everything. */
+  hull: string;
+  /** The faint grid drawn on the hull. */
+  grid: string;
+  /** Inside panels. */
+  card: string;
+  /** Borders and rules. */
+  line: string;
+  /** The one colour the interface is drawn in. */
+  light: string;
+  /** Letters on top of `light`. */
+  onLight: string;
+  /** Ordinary text. */
+  text: string;
+  /** Labels and secondary text. */
+  quiet: string;
+  /** Look at this. */
+  warn: string;
+  /** Something is down. */
+  down: string;
+}
+
+type ThemeName = keyof typeof themes;
+```
+
+- Make the theme outside the component, or in a `useMemo`, so it is not worked out again on every render.
+- When `light` is close to amber, set `warn` to something else. The gold theme uses blue: `createTheme({ light: "#ffc44d", warn: "#7cc7ff" })`.
+- `themeVars(theme)` gives a theme as CSS variables, for something outside `<Gridcom>`.
+
+### Mistakes to avoid
+
+- **Leaving `<Gridcom>` out.** Without it there are no colours, no sound and no place for `Alert`.
+- **Putting one inside another, or one round every panel.** One, at the top. A second one is only for showing two themes on one page.
+- **`light` that is not `#rrggbb`.** Names, `rgb()`, `oklch()` and three-digit colours throw an error.
+- **`full` inside a page.** By default it is as high as the window and does not scroll. Set `full={false}` to use it in part of a page.
+- **Changing `--gc-*` variables in your stylesheet.** `<Gridcom>` writes them on its own element, which wins. Pass a theme.
+
+## Board
+
+Panels in a grid. Press one and it grows out of its own place to fill the board; the panel you were on goes back into its place the same way. This is the centre of a Gridcom screen.
+
+Escape goes back to the board. The left and right arrow keys go to the panel before or after, which slides in from the side it is on. What has the focus comes first: in a `Globe`, a `Timeline`, a slider or a field the arrow keys are its own. A press in the middle of a move sends things somewhere else from where they are.
+
+### Example
+
+```tsx
+import { Board, BoardPanel, Facts, type Item, List, Meter, PickList, Rings, Split } from "gridcom-ui";
+import { useState } from "react";
+
+const pumps: Item[] = [
+  { id: "intake", title: "Intake", value: "41 l/s", tone: "ok" },
+  { id: "filter", title: "Filter", value: "38 l/s", tone: "ok" },
+  { id: "return", title: "Return", value: "12 l/s", tone: "warn" },
+  { id: "drain", title: "Drain", value: "off", tone: "idle" },
+];
+
+export default function BoardExample() {
+  const [open, setOpen] = useState<string | null>(null);
+  const [pump, setPump] = useState("return");
+  const picked = pumps.find((p) => p.id === pump);
+  return (
+    <Board open={open} onOpenChange={setOpen} columns={6} style={{ height: 420 }}>
+      <BoardPanel
+        id="pumps"
+        title="Pumps"
+        span={3}
+        detail={
+          <Split>
+            <PickList label="Pumps" items={pumps} pick={pump} onPick={setPump} />
+            <Facts columns={2} facts={[{ label: "Pump", value: picked?.title }, { label: "Flow", value: picked?.value, tone: picked?.tone }]} />
+          </Split>
+        }
+      >
+        <List items={pumps} />
+      </BoardPanel>
+      <BoardPanel id="tanks" title="Tanks" span={3} detail={<Rings size={220} readings={[{ label: "North", percent: 62 }, { label: "South", percent: 81 }]} />}>
+        <Rings readings={[{ label: "North", percent: 62 }, { label: "South", percent: 81 }]} />
+      </BoardPanel>
+      <BoardPanel id="power" title="Power" span={6}>
+        <Meter label="Load" percent={57} sub="6.8 of 12 kW" />
+      </BoardPanel>
+    </Board>
+  );
+}
+```
+
+### Props
+
+`<Board>` also takes every prop of a `div`.
+
+```ts
+interface BoardProps extends ComponentProps<"div"> {
+  /** The `id` of the panel shown at full size, or null for the whole board. Leave it out to let the board keep track. */
+  open?: string | null;
+  /** The panel that is up at the start, when `open` is left out. @default null */
+  defaultOpen?: string | null;
+  /** Called when a panel is asked for, or with null for the board. */
+  onOpenChange?: (id: string | null) => void;
+  /** Columns in the grid. A panel's `span` counts these. @default 12 */
+  columns?: number;
+  /** The rows, as CSS `grid-template-rows`: "1fr 14rem". Left out, all rows are the same height. */
+  rows?: string;
+  /** How much bigger things are drawn in a panel that is up. Use 1.5 for a wall seen from across a room. @default 1.25 */
+  zoom?: number;
+  /** Escape goes back, the left and right arrow keys go to the panel beside it. @default true */
+  keys?: boolean;
+}
+
+interface BoardPanelProps extends Omit<ComponentProps<"div">, "title" | "id"> {
+  /** Unique on this board. It is what `open` and `onOpenChange` use. */
+  id: string;
+  /** Short; drawn in capitals along the top, in the same place on the board and at full size. */
+  title: string;
+  /** What the panel shows at full size. Left out, its `children` are shown bigger. */
+  detail?: ReactNode;
+  /** At the right of the title. */
+  aside?: ReactNode;
+  /** Colours the edge when what is in it needs attention. @default "idle" */
+  tone?: Tone;
+  /** How many of the board's columns it takes. @default 3 */
+  span?: number;
+  /** How many rows it takes. @default 1 */
+  rowSpan?: number;
+  /** No padding round the content. @default false */
+  flush?: boolean;
+  /** Whether it can be opened. @default true */
+  opens?: boolean;
+}
+```
+
+### From inside a panel
+
+`useBoard()` works in any component inside a `<Board>`. Use it for a button that opens another panel.
+
+```ts
+interface BoardState {
+  /** The panel that is up, or null for the board. */
+  open: string | null;
+  setOpen(id: string | null): void;
+  /** Moves to the next (1) or previous (-1) panel that can be opened, in the order they are written. */
+  move(by: number): void;
+}
+```
+
+### Layout
+
+- The `span`s of the panels in a row add up to `columns` (12). Panels fill the rows in the order they are written.
+- Rows share the height equally. `rows="3fr 2fr"` sets them, one value for each row.
+- `rowSpan={2}` makes a panel two rows high. Its span counts in both rows.
+- In a full-window `<Gridcom>` the board takes the height that is left. Anywhere else, give it a height: `<Board style={{ height: 480 }}>`.
+- Content that is higher than its panel scrolls inside it, on the board and when it is open. On a wall nobody scrolls: leave things out until it fits.
+- An open panel is drawn larger, by `zoom`: everything in it, pictures and pixels too. With `zoom={1.5}` two thirds of the room are left. For a wall, that is a good value.
+- In a narrow window the panels go under each other and the board scrolls. You have nothing to set.
+
+### What fits
+
+Heights in `rem`, to work out `rows` without looking. At the normal letter size 1rem is 16 pixels.
+
+| What | High |
+|---|---|
+| the `Bar`, and the space round the screen and under the bar | 5.5, and 3 |
+| a panel's title, edges and inner space, before anything is in it | 4 |
+| a row of a `List`, of a `PickList` | 1.8, 2.75 |
+| a row of `Facts`, of a `Readout` | 2.75, 2.6 |
+| `Meter`, with a line of `sub` | 2.8, 4.3 |
+| `<Ticker big>` | 3.1 |
+| `Rings` | 5.5, or `size` / 16 |
+| `Trace` | 7.4 at the least, and 1.4 more than its `height` / 16 |
+| `Timeline` | 4.8, and 1.5 for each row of labels and 1.7 for each row of bars |
+| the gap between two panels | 0.75 |
+
+A 16:9 television with `font-size: 1.05vw` is 95rem wide and 53rem high, whatever its pixels; 45rem of that are for the board. In an open panel divide by `zoom`.
+
+### What a press does
+
+A press anywhere on a panel opens it, except on something in it that takes the press itself: a link, a button, a field, a `PickList`, or a `Globe` or `Timeline` that has `onPick`. The title always opens it.
+
+### Several things with a reading each
+
+Four tanks, three rooms, five machines: one panel, with a cell for each. This is the usual middle of a dashboard. Pick one of them in `detail`, with a `PickList`. To show in the cells which one is picked, fill its name with light, `background: "var(--gc-light)", color: "var(--gc-on-light)"`, and leave the `Mark` outside of that. With four readings each or more, give each thing a `Readout`.
+
+```tsx
+import { BoardPanel, Mark, Meter, Ticker, type Tone } from "gridcom-ui";
+
+const rooms: { name: string; degrees: number; wanted: number; humidity: number; tone: Tone }[] = [
+  { name: "Hall", degrees: 19.2, wanted: 19, humidity: 44, tone: "ok" },
+  { name: "Archive", degrees: 21.8, wanted: 18, humidity: 61, tone: "down" },
+  { name: "Workshop", degrees: 17.1, wanted: 17, humidity: 48, tone: "ok" },
+];
+
+export function Rooms() {
+  return (
+    <BoardPanel id="rooms" title="Rooms" span={12} tone={rooms.some((r) => r.tone === "down") ? "down" : undefined}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(9.5rem, 1fr))", gap: "1rem 1.5rem" }}>
+        {rooms.map((r) => (
+          <div key={r.name}>
+            <div><Mark tone={r.tone} /> {r.name}</div>
+            <Ticker big tone={r.tone} value={`${r.degrees.toFixed(1)}°`} />
+            <div style={{ color: "var(--gc-quiet)" }}>wanted {r.wanted}°</div>
+            <Meter label="Humidity" percent={r.humidity} tone="ok" />
+          </div>
+        ))}
+      </div>
+    </BoardPanel>
+  );
+}
+```
+
+### A chart and something else in one panel
+
+`height="fill"` takes what is left when its box has a height. In a layout of your own that is a grid row of `minmax(0, 1fr)`, or `flex: 1` with `minHeight: 0`:
+
+```tsx
+import { Facts, Trace } from "gridcom-ui";
+
+export const ColdRoom = ({ points }: { points: number[] }) => (
+  <div style={{ display: "grid", gridTemplateRows: "minmax(0, 1fr) auto", gap: "1.5rem", height: "100%" }}>
+    <Trace label="Last four hours" points={points} min={0} max={8} target={3} format={(n) => `${n.toFixed(1)} °C`} height="fill" />
+    <Facts columns={4} facts={[{ label: "Highest", value: `${Math.max(...points)} °C` }, { label: "Lowest", value: `${Math.min(...points)} °C` }]} />
+  </div>
+);
+```
+
+### Mistakes to avoid
+
+- **Two panels with the same `id`.** Each `id` is unique on its board.
+- **`open` without `onOpenChange`.** Then nothing can open or close. Use both, or neither: the board keeps track by itself.
+- **`open=""` or `open={undefined}` for "nothing is open".** The board itself is `null`.
+- **The long version as `children`.** `children` is what fits on the board. What is worth a whole screen goes in `detail`. Without `detail` the same children are shown larger.
+- **A `PickList` on the board.** Pressing a panel opens it, so put the read-only `List` on the board and the `PickList` in `detail`.
+- **State inside `detail`.** It is unmounted when the panel closes. Keep what must stay, such as the picked item, in the component that draws the `<Board>`.
+- **Your own animation for opening or closing.** The board does it.
+- **A heading in the panel.** `title` is the heading.
+
+## Bar
+
+A framed band along the top of a screen. Each child is a cell, with a rule between one and the next. Put the clock, the name of the place, the one line of news that matters, and the controls in it.
+
+### Example
+
+```tsx
+import { Bar, Clock, Mark } from "gridcom-ui";
+
+export default function BarExample() {
+  return (
+    <Bar>
+      <Clock />
+      <div style={{ flexGrow: 1 }}>
+        <h1>Halden Ridge</h1>
+        <span><Mark tone="ok" label="" /> All systems up</span>
+      </div>
+      <div>−6 °C, clear</div>
+    </Bar>
+  );
+}
+```
+
+### Props
+
+Every prop of a `header`, and none of its own.
+
+```ts
+type BarProps = ComponentProps<"header">;
+```
+
+### Mistakes to avoid
+
+- **The name of the place in a `<span>`.** Use an `<h1>`: a screen needs one, and the `Bar` gives it the right size.
+- **No cell that grows.** Give one cell `style={{ flexGrow: 1 }}`, so the others sit at the ends. Not `flex: 1`: on a phone the cells go under each other, and that would stop them.
+- **More than about four cells.** It is a glance, not a menu.
+- **A row of buttons as separate children.** Each child is a cell. Put the buttons in one `<div style={{ flexDirection: "row", gap: 10 }}>`; a cell stacks what is in it otherwise.
+
+## Boot
+
+A start-up sequence: a log, a title, a frame that opens from a line, a greeting, and then the screen. It takes about five seconds, and any key or click skips it.
+
+With reduced motion it goes straight to the screen.
+
+Inside a full-window `<Gridcom>` it takes the whole window, and gives it to what is in it: a `<Bar>` and a `<Board>` in it are laid out as they would be without it.
+
+### Example
+
+```tsx
+import { Boot, Button, Panel } from "gridcom-ui";
+import { useState } from "react";
+
+const log = ["power bus 48.1 V", "clock in step", "link up, 940 Mb/s", "12 of 12 sensors answer", "ready"];
+
+export default function BootExample() {
+  const [run, setRun] = useState(0);
+  return (
+    <div style={{ display: "grid", height: 320 }}>
+      <Boot key={run} title="Aurora" log={log} greeting="Good evening">
+        <Panel title="Station">
+          <Button onClick={() => setRun(run + 1)}>Start again</Button>
+        </Panel>
+      </Boot>
+    </div>
+  );
+}
+```
+
+### Props
+
+It also takes the props of a `div`.
+
+```ts
+interface BootProps extends Omit<ComponentProps<"div">, "title"> {
+  /** The name shown large in the middle. */
+  title: string;
+  /** Lines printed one after the other before the title. */
+  log?: string[];
+  /** Said inside the frame, before the screen comes on. */
+  greeting?: ReactNode;
+  /** The screen itself. It is mounted when the sequence is over, so a `Board` in it comes on panel by panel. */
+  children: ReactNode;
+  /** 2 takes twice as long, 0.5 half. @default 1 */
+  pace?: number;
+  /** Goes straight to the screen: for a page that has started before. @default false */
+  skip?: boolean;
+  /** Called when the screen comes on. */
+  onDone?: () => void;
+}
+```
+
+### Mistakes to avoid
+
+- **`<Boot />` with the screen after it.** The screen goes inside: `<Boot title="Aurora"><Board>…</Board></Boot>`. It is mounted when the sequence is over, so its panels then come on one by one.
+- **Playing it on every page or every visit.** Pass `skip` when the page has started before: `skip={sessionStorage.getItem("started") === "yes"}` in a component that only runs in the browser, and set it in `onDone`. A screen on a wall that only starts in the morning can leave `skip` out.
+- **Loading data in `children`.** They are not there yet while it plays. Load above `<Boot>`, and the time is used.
+- **Changing `log`, `greeting` or `pace` while it plays.** It plays what it was given at the start. Give it a new `key` to play again.
+- **`<Alert>` inside it.** Put alerts next to `<Boot>`, so they can come up during the sequence too.
+
+## Alert
+
+Comes up in the middle of the screen, over everything, with its own sound, and goes the way it came. For news that cannot wait, and for a question before something that matters.
+
+It closes by itself after nine seconds, on Escape, or by its button. It waits while a pointer or the keyboard is on it.
+
+### Example
+
+```tsx
+import { Alert, Button } from "gridcom-ui";
+import { useState } from "react";
+
+export default function AlertExample() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button tone="warn" onClick={() => setOpen(true)} sound={false}>Raise an alert</Button>
+      <Alert open={open} onClose={() => setOpen(false)} title="Rain in twelve minutes" source="Weather mast">
+        <p style={{ margin: "0 0 20px" }}>The dome is still open.</p>
+        <Button lit onClick={() => setOpen(false)}>Close the dome</Button>
+      </Alert>
+    </>
+  );
+}
+```
+
+### Props
+
+It also takes the props of a `div`.
+
+```ts
+interface AlertProps extends Omit<ComponentProps<"div">, "title"> {
+  /** Shows it. */
+  open: boolean;
+  /** Called when it has been up for `hold`, when Escape is pressed, or when its close button is. Set `open` to false here. */
+  onClose: () => void;
+  /** What it is about, in a few words. */
+  title: string;
+  /** "warn" for look at this, "down" for something is wrong. @default "warn" */
+  tone?: "warn" | "down";
+  /** At the right of the title: where it comes from. */
+  source?: ReactNode;
+  /** How long it stays, in ms. Null keeps it until it is closed. It waits while a pointer or the keyboard is on it. @default 9000 */
+  hold?: number | null;
+}
+```
+
+### Mistakes to avoid
+
+- **`{open && <Alert open … />}`.** Then it has no way to leave. Render it always and change `open`.
+- **`onClose` that does not set `open` to false.** It asks to be closed; you close it.
+- **A question that goes away.** When you need an answer, set `hold={null}`.
+- **An alert nobody sees.** On a wall with no one in front of it nine seconds are soon over. Give it `hold={null}` or a longer time, and keep saying it in the `Bar` and in the panel's `tone` for as long as it is true.
+- **Using it as a form.** It does not take the keyboard focus or block what is behind it. For anything longer than a line and two buttons, open a panel.
+- **Good news.** It has two tones, `"warn"` and `"down"`. When all is well, say so in the `Bar`.
+- **One alert for each thing at once.** They would lie on top of each other. Show the worst, and say how many more there are.
+
+## Sound
+
+One short, dry sound for each kind of event, made in code as it plays: there are no audio files. The components play them by themselves, in step with their motion. **Sound is off until the user turns it on.** `<SoundControl>` is the switch and the volume.
+
+| Sound | Played by |
+|---|---|
+| `"appear"` | each panel as the board comes on, one step higher each time |
+| `"pick"` | `PickList`, `Button`, a place on a `Globe`, an item on a `Timeline` |
+| `"open"`, `"close"` | `Board` |
+| `"alert"` | `Alert` |
+
+### Example
+
+```tsx
+import { Button, SoundControl, type SoundKind, useSound } from "gridcom-ui";
+
+const kinds: SoundKind[] = ["appear", "pick", "open", "close", "alert"];
+
+export default function SoundExample() {
+  const { on, play } = useSound();
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+      <SoundControl />
+      {kinds.map((kind) => (
+        <Button key={kind} sound={false} disabled={!on} onClick={() => play(kind)}>{kind}</Button>
+      ))}
+    </div>
+  );
+}
+```
+
+### Props
+
+```ts
+interface SoundControlProps extends Omit<ComponentProps<"div">, "children"> {
+  /** On the button. @default "Sound" */
+  label?: string;
+}
+```
+
+`useSound()` works in any component inside `<Gridcom>`:
+
+```ts
+interface SoundState {
+  /** Whether sound is on. It starts off. */
+  on: boolean;
+  /** 0 to 1. */
+  volume: number;
+  /** Call it from a click or a key press: browsers allow sound only after one. */
+  setOn(on: boolean): void;
+  setVolume(volume: number): void;
+  /** Plays a sound, if sound is on. */
+  play(kind: SoundKind, options?: PlayOptions): void;
+}
+```
+
+```ts
+/** One sound for each kind of thing that happens. */
+type SoundKind = "appear" | "pick" | "open" | "close" | "alert";
+
+interface PlayOptions {
+  /** Seconds from now, to land in step with something that moves later. */
+  delay?: number;
+  /** Which one in a row this is: each is a step higher than the one before. */
+  step?: number;
+}
+```
+
+### Remember the choice
+
+`localStorage` is only there in a browser. In Next.js let the browser draw the screen: see "Next.js" in `start.md`.
+
+```tsx
+import { Board, BoardPanel, Gridcom, SoundControl } from "gridcom-ui";
+
+const saved = () => JSON.parse(localStorage.getItem("sound") ?? '{"on":false,"volume":0.5}') as { on: boolean; volume: number };
+
+export default function App() {
+  const { on, volume } = saved();
+  return (
+    <Gridcom defaultSound={on} defaultVolume={volume} onSoundChange={(sound) => localStorage.setItem("sound", JSON.stringify(sound))}>
+      <SoundControl />
+      <Board>
+        <BoardPanel id="one" title="One" span={12}>Ready</BoardPanel>
+      </Board>
+    </Gridcom>
+  );
+}
+```
+
+With `defaultSound` the browser still keeps the page silent until the first click or key press.
+
+### Mistakes to avoid
+
+- **Turning sound on for the user.** Leave it off, and show a `<SoundControl>`.
+- **Calling `play` for what a component already sounds.** You would hear it twice. To use another sound for a button, pass `sound="open"`; for none, `sound={false}`.
+- **A sound for every new reading.** Sounds are for what someone did, and for alerts.
+- **`useSound()` in the component that renders `<Gridcom>`.** It must be inside. There it does nothing.
+- **Adding audio files to match.** Use `play(kind, { step })`: each step is a little higher. `createSounds()` gives the same sounds without React.
+
+## Panel
+
+A framed box with a title along the top. Use it on an ordinary page, or inside something else. On a `<Board>`, use `<BoardPanel>` instead: that is a panel that can open.
+
+### Example
+
+```tsx
+import { Panel, Ticker } from "gridcom-ui";
+
+export default function PanelExample() {
+  return (
+    <Panel title="Seeing" aside="04:12">
+      <Ticker big value="0.72″" />
+      <p style={{ margin: 0, color: "var(--gc-quiet)" }}>Steady since midnight</p>
+    </Panel>
+  );
+}
+```
+
+### Props
+
+It also takes the props of a `section`.
+
+```ts
+interface PanelProps extends Omit<ComponentProps<"section">, "title"> {
+  /** Short; drawn in capitals along the top. */
+  title: ReactNode;
+  /** At the right of the title: a reading, a count, a button. */
+  aside?: ReactNode;
+  /** Colours the edge when what is in it needs attention. @default "idle" */
+  tone?: Tone;
+  /** No padding round the content, for a list or a picture that goes to the edges. @default false */
+  flush?: boolean;
+}
+```
+
+### On an ordinary page
+
+A panel needs a `<Gridcom>` round it there too. Without its background the page itself shows at the two cut corners:
+
+```tsx
+import { Gridcom, List, Panel } from "gridcom-ui";
+
+export const Centres = () => (
+  <Gridcom full={false} grid={false} style={{ background: "none" }}>
+    <Panel title="Data centres" aside="all up">
+      <List items={[{ id: "a", title: "North", value: "up", tone: "ok" }, { id: "b", title: "South", value: "up", tone: "ok" }]} />
+    </Panel>
+  </Gridcom>
+);
+```
+
+### Mistakes to avoid
+
+- **A `Panel` inside a `BoardPanel`.** That is a frame in a frame. Use `gc-label` over each part, and space.
+- **`tone` as decoration.** The edge of a panel is amber or red only while something in it needs attention.
+- **A sentence as `title`.** One or two words. What changes goes in `aside`.
+- **Content that must reach the edges, with padding.** Set `flush`.
+
+## Frame
+
+The box everything is made of: two corners cut off, and a thin edge that follows the cut. Use it for your own parts; `Panel`, `Button`, `Bar` and `Alert` are frames already.
+
+### Example
+
+```tsx
+import { Frame } from "gridcom-ui";
+
+export default function FrameExample() {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(10rem, 1fr))", gap: 12 }}>
+      <Frame style={{ padding: 20 }}>Ordinary</Frame>
+      <Frame lit style={{ padding: 20 }}>Picked</Frame>
+      <Frame tone="warn" style={{ padding: 20 }}>Look at this</Frame>
+      <Frame tone="down" cut={24} style={{ padding: 20 }}>Down</Frame>
+    </div>
+  );
+}
+```
+
+### Props
+
+It also takes every prop of a `div`.
+
+```ts
+interface FrameProps extends ComponentProps<"div"> {
+  /** Colours the edge: "warn" for look at this, "down" for something is wrong. @default "idle" */
+  tone?: Tone;
+  /** Filled with light, with dark letters: the one thing that is picked. @default false */
+  lit?: boolean;
+  /** Size of the two cut corners, in pixels at the normal letter size. @default 14 */
+  cut?: number;
+}
+```
+
+### Mistakes to avoid
+
+- **`border`, `border-radius` or `background` on it.** They follow the box, not the cut. To change its colours set `--edge` and `--fill`: `style={{ "--fill": "var(--gc-hull)" } as React.CSSProperties}`.
+- **`::before` or `::after` of your own on it.** The frame is drawn with both. Put yours on a child.
+- **No padding.** A frame has none. `style={{ padding: 16 }}` is a good start.
+- **`lit` for several things at once.** One thing is filled with light: the one that is picked.
+
+## Split
+
+Two things beside each other, and one under the other where there is no room. The usual inside of a panel at full size: a `PickList`, and what is picked in it.
+
+### Example
+
+```tsx
+import { Facts, type Item, PickList, Split } from "gridcom-ui";
+import { useState } from "react";
+
+const rooms: Item[] = [
+  { id: "kitchen", title: "Kitchen", value: "21.0 °C", tone: "ok" },
+  { id: "study", title: "Study", value: "19.2 °C", tone: "ok" },
+  { id: "cellar", title: "Cellar", value: "8.4 °C", tone: "warn" },
+];
+
+export default function SplitExample() {
+  const [room, setRoom] = useState("cellar");
+  const picked = rooms.find((r) => r.id === room);
+  return (
+    <Split>
+      <PickList label="Rooms" items={rooms} pick={room} onPick={setRoom} />
+      <Facts columns={2} facts={[{ label: "Room", value: picked?.title }, { label: "Now", value: picked?.value, tone: picked?.tone }]} />
+    </Split>
+  );
+}
+```
+
+### Props
+
+It also takes every prop of a `div`.
+
+```ts
+interface SplitProps extends ComponentProps<"div"> {
+  /** Widths of the two, as CSS `grid-template-columns`. @default "2fr 3fr" */
+  columns?: string;
+}
+```
+
+### Mistakes to avoid
+
+- **More than two children.** The third goes on a new row. Put what belongs together in one `div`.
+- **Your own grid for this.** It would stay side by side on a phone.
+- **A `Trace` with `height="fill"` in it, without a height.** Give the split the height of the panel: `<Split style={{ height: "100%", alignItems: "stretch" }}>`.
+
+## Button
+
+A small framed button. It fills with light while it is pressed. `lit` is for the one that is on, or for the main thing to do.
+
+### Example
+
+```tsx
+import { Button } from "gridcom-ui";
+import { useState } from "react";
+
+export default function ButtonExample() {
+  const [mode, setMode] = useState("auto");
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+      {["auto", "manual", "off"].map((m) => (
+        <Button key={m} lit={m === mode} aria-pressed={m === mode} onClick={() => setMode(m)}>{m}</Button>
+      ))}
+      <Button tone="down">Stop everything</Button>
+      <Button disabled>Not now</Button>
+    </div>
+  );
+}
+```
+
+### Props
+
+It also takes every prop of a `button`. Its `type` is `"button"` unless you set it.
+
+```ts
+interface ButtonProps extends ComponentProps<"button"> {
+  /** Filled with light: the one that is on, or the main thing to do. @default false */
+  lit?: boolean;
+  /** Colours it when it is about something that needs attention. @default "idle" */
+  tone?: Tone;
+  /** What a press sounds like; false for nothing. @default "pick" */
+  sound?: SoundKind | false;
+}
+```
+
+### Mistakes to avoid
+
+- **Two `lit` buttons in one group.** One is on, or one is the main thing to do.
+- **`tone="down"` for every "delete" or "cancel".** Red is for something that is wrong, or that does harm.
+- **Buttons as a long menu.** Use a `PickList`.
+- **A toggle that only shows it is on by `lit`.** Set `aria-pressed` as well.
+- **`type` left out in a form.** Set `type="submit"` on the one that sends it.
+
+## PickList
+
+A list with a solid light row that glides to the picked item. For choosing one thing out of several, with its details beside it: see `Split`.
+
+Arrow keys, Home, End, Page Up and Page Down move the pick. A list longer than `rows` rolls, so the picked row stays in the middle; a mouse wheel or a finger turns it.
+
+### Example
+
+```tsx
+import { type Item, PickList } from "gridcom-ui";
+import { useState } from "react";
+
+const channels: Item[] = Array.from({ length: 24 }, (_, i) => ({
+  id: `ch-${i + 1}`,
+  title: `Channel ${i + 1}`,
+  sub: i % 5 === 3 ? "weak" : undefined,
+  value: `${(88 + i * 0.8).toFixed(1)} MHz`,
+  tone: i % 5 === 3 ? "warn" : "ok",
+}));
+
+export default function PickListExample() {
+  const [channel, setChannel] = useState("ch-4");
+  return <PickList label="Channels" items={channels} pick={channel} onPick={setChannel} rows={7} />;
+}
+```
+
+### Props
+
+It also takes the props of a `div`.
+
+```ts
+interface PickListProps extends Omit<ComponentProps<"div">, "children" | "onChange"> {
+  items: Item[];
+  /** The `id` of the picked item. Leave it out to let the list keep track. */
+  pick?: string | null;
+  /** The item picked at the start, when `pick` is left out. The first one if left out too. */
+  defaultPick?: string;
+  /** Called with the `id` of the item the user moves to. */
+  onPick?: (id: string) => void;
+  /** Rows shown at once; a longer list rolls to keep the picked one in the middle. @default 8 */
+  rows?: number;
+  /** Height of a row, in pixels at the normal letter size. @default 44 */
+  rowHeight?: number;
+  /** What the list is of, for a screen reader. */
+  label: string;
+}
+```
+
+```ts
+interface Item {
+  /** Unique in the list. */
+  id: string;
+  title: ReactNode;
+  /** A few quiet words after the title. */
+  sub?: ReactNode;
+  /** A reading at the right. */
+  value?: ReactNode;
+  /** Draws its state in front of it. */
+  tone?: Tone;
+}
+```
+
+### Mistakes to avoid
+
+- **`pick` without `onPick`.** Then it cannot move. Use both, or `defaultPick`, or neither.
+- **`pick` as an index or a whole item.** It is the item's `id`.
+- **Making the items in a new order on every render.** Sort them once. The light row glides to where the item is now.
+- **Buttons or links in a row.** A row is one thing to pick. Put the buttons beside the list, about the picked item.
+- **Its own scroll bar, or a height.** Set `rows`.
+- **No `label`.** It is required: a screen reader says it.
+
+## List
+
+Rows to read, with the same items a `PickList` takes. It is the short version of a list, for a panel on the board.
+
+### Example
+
+```tsx
+import { List } from "gridcom-ui";
+
+export default function ListExample() {
+  return (
+    <List
+      limit={3}
+      items={[
+        { id: "a", title: "Greenhouse", value: "21.4 °C", tone: "ok" },
+        { id: "b", title: "Cold store", sub: "door open", value: "6.1 °C", tone: "warn" },
+        { id: "c", title: "Workshop", value: "no signal", tone: "down" },
+        { id: "d", title: "Attic", value: "18.0 °C", tone: "ok" },
+      ]}
+    />
+  );
+}
+```
+
+### Props
+
+It also takes the props of a `ul`.
+
+```ts
+interface ListProps extends Omit<ComponentProps<"ul">, "children"> {
+  items: Item[];
+  /** Shows this many, and says how many more there are. */
+  limit?: number;
+}
+
+interface Item {
+  /** Unique in the list. */
+  id: string;
+  title: ReactNode;
+  /** A few quiet words after the title. */
+  sub?: ReactNode;
+  /** A reading at the right. */
+  value?: ReactNode;
+  /** Draws its state in front of it. */
+  tone?: Tone;
+}
+```
+
+### Mistakes to avoid
+
+- **More rows than the panel shows.** A row is 1.8rem high, about 29 pixels at the normal letter size. Set `limit`; it says how many more there are. Put the ones that need attention first.
+- **`tone: "ok"` on every row of a plain list.** Leave `tone` out where there is no state to show.
+- **`tone` on some rows only.** The titles then no longer line up. Give one to every row or to none: `"idle"` for what is done or has nothing to say, and the word in `sub` ("done").
+- **The state as text in `title`.** `tone` draws it, `value` says it: `{ title: "Pump 3", value: "stopped", tone: "down" }`.
+
+## Facts
+
+Labelled values in columns. The usual content of a panel at full size, next to a `PickList`.
+
+### Example
+
+```tsx
+import { Facts } from "gridcom-ui";
+
+export default function FactsExample() {
+  return (
+    <Facts
+      columns={3}
+      facts={[
+        { label: "State", value: "Tracking" },
+        { label: "Altitude", value: "61.4°" },
+        { label: "Azimuth", value: "212.9°" },
+        { label: "Mirror", value: "−4.1 °C" },
+        { label: "Guide error", value: "0.9″", tone: "warn" },
+        { label: "Laser", value: "off", tone: "idle" },
+      ]}
+    />
+  );
+}
+```
+
+### Props
+
+It also takes the props of a `dl`.
+
+```ts
+interface FactsProps extends Omit<ComponentProps<"dl">, "children"> {
+  facts: Fact[];
+  /** How many beside each other. On a phone there are never more than two. @default 3 */
+  columns?: number;
+}
+
+interface Fact {
+  label: string;
+  value: ReactNode;
+  /** Colours the value. */
+  tone?: Tone;
+}
+```
+
+### Mistakes to avoid
+
+- **Two facts with the same `label`.** The label is also the key.
+- **Long text as a value.** It is cut off at one line. Put sentences in a `<p>` under the facts.
+- **A value that changes every second.** Pass `<Ticker value={…} />` as the value, and it counts.
+
+## Mark
+
+The state of something, by shape as well as colour: a dot for ok, a broken ring for look at this (amber, or blue in the gold theme), a triangle for down, a small grey dot for idle. It is as large as the text it is in.
+
+### Example
+
+```tsx
+import { Mark } from "gridcom-ui";
+
+export default function MarkExample() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 28 }}>
+      <span><Mark tone="ok" label="" /> Up</span>
+      <span><Mark tone="warn" label="" /> Checking again</span>
+      <span><Mark tone="down" label="" /> Down</span>
+      <span><Mark tone="idle" label="" /> Off</span>
+    </div>
+  );
+}
+```
+
+### Props
+
+It also takes the props of a `span`.
+
+```ts
+interface MarkProps extends Omit<ComponentProps<"span">, "children"> {
+  /** "ok" is a dot, "warn" a broken ring, amber or, in the gold theme, blue, "down" a red triangle, "idle" a small quiet dot. @default "ok" */
+  tone?: Tone;
+  /** What a screen reader says. Pass "" when the text beside it already says it. */
+  label?: string;
+}
+```
+
+### Mistakes to avoid
+
+- **Saying it twice.** A screen reader says "Down" for a red mark. When the words beside it say it already, pass `label=""`.
+- **A coloured dot of your own.** Colour alone does not reach everyone; the shapes do.
+- **In a `List` or `PickList`.** They draw it themselves from the item's `tone`.
+
+## Globe
+
+A turning globe with places marked on it, and arcs between them. It can be pointed at a place: then it turns there and stays. A new place in `places` arrives calmly.
+
+It is drawn on a canvas, only while it is on screen and only when something has moved, so it can run all day on a wall.
+
+### Example
+
+```tsx
+import { type Arc, Button, Globe, type Place } from "gridcom-ui";
+import { useState } from "react";
+
+// Landing stations of a made-up cable company.
+const stations: Place[] = [
+  { id: "bergen", label: "Bergen", lat: 60.4, lon: 5.3 },
+  { id: "porto", label: "Porto", lat: 41.1, lon: -8.6 },
+  { id: "halifax", label: "Halifax", lat: 44.6, lon: -63.6, tone: "warn" },
+  { id: "recife", label: "Recife", lat: -8.1, lon: -34.9 },
+  { id: "dakar", label: "Dakar", lat: 14.7, lon: -17.4 },
+  { id: "cape-town", label: "Cape Town", lat: -33.9, lon: 18.4, tone: "down" },
+  { id: "muscat", label: "Muscat", lat: 23.6, lon: 58.5 },
+];
+const cables: Arc[] = [
+  { from: "bergen", to: "porto" },
+  { from: "porto", to: "halifax", tone: "warn" },
+  { from: "porto", to: "dakar" },
+  { from: "dakar", to: "recife" },
+  { from: "dakar", to: "cape-town", tone: "down" },
+  { from: "cape-town", to: "muscat" },
+];
+const extra: Place = { id: "reykjavik", label: "Reykjavík", lat: 64.1, lon: -21.9 };
+
+export default function GlobeExample() {
+  const [point, setPoint] = useState<string | null>(null);
+  const [more, setMore] = useState(false);
+  return (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      <Globe
+        label="Landing stations"
+        places={more ? [...stations, extra] : stations}
+        arcs={more ? [...cables, { from: "bergen", to: "reykjavik" }] : cables}
+        point={point}
+        onPick={setPoint}
+        start={{ lat: 20, lon: -20 }}
+        height={440}
+      />
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.625rem" }}>
+        <Button onClick={() => setPoint("cape-town")}>Show Cape Town</Button>
+        <Button onClick={() => setPoint(null)}>Let it turn</Button>
+        <Button onClick={() => setMore((m) => !m)}>{more ? "Close Reykjavík" : "Open Reykjavík"}</Button>
+      </div>
+    </div>
+  );
+}
+```
+
+### Props
+
+It also takes the props of a `div`.
+
+```ts
+interface GlobeProps extends Omit<ComponentProps<"div">, "children"> {
+  /** What is on it, for a screen reader: "Landing stations". */
+  label: string;
+  /** Marked on the globe, each with its name where there is room. */
+  places?: Place[];
+  /** Lines through the air from one place to another. */
+  arcs?: Arc[];
+  /** Turns to a place, by its `id` or by where it is, and stays there. Its label is lit. Null or left out, the globe turns by itself. */
+  point?: string | LatLon | null;
+  /** Called with the `id` of a place that was pressed, or gone to with the arrow keys. Without it the globe is only to look at. */
+  onPick?: (id: string) => void;
+  /** Seconds for once round when nothing is pointed at; 0 stands still. @default 180 */
+  turn?: number;
+  /** The land as dots, or as its outline. @default "dots" */
+  land?: "dots" | "lines";
+  /** Where it faces when it comes on, and how far north it looks from while it turns. @default { lat: 20, lon: 0 } */
+  start?: LatLon;
+  /** Height of the drawing in pixels at the normal letter size, or "fill" to take all of a panel. @default 360 */
+  height?: number | "fill";
+}
+```
+
+```ts
+interface Place extends LatLon {
+  /** Unique on this globe. */
+  id: string;
+  /** Short: "Oslo". */
+  label: string;
+  /** Its state, by shape as well as colour, as in `<Mark>`. @default "ok" */
+  tone?: Tone;
+}
+
+interface Arc {
+  /** The `id` of a place. */
+  from: string;
+  /** The `id` of another. */
+  to: string;
+  /** "down" is drawn broken, "warn" in amber. @default "ok" */
+  tone?: Tone;
+}
+
+interface LatLon {
+  /** Degrees north; south is negative. */
+  lat: number;
+  /** Degrees east; west is negative. */
+  lon: number;
+}
+```
+
+### Mistakes to avoid
+
+- **`onPick` without keeping `point`.** The globe does not remember what was pressed: `point={point} onPick={setPoint}`. To let it turn again, set `point` to `null`.
+- **`lat` and `lon` the wrong way round, or a string.** `lat` is north and comes first; west and south are negative. New York is `{ lat: 40.7, lon: -74 }`.
+- **Arcs by name.** `from` and `to` are the `id`s of places that are in `places`.
+- **`height="fill"` where nothing has a height.** It takes the height of a `BoardPanel`. Elsewhere give a number.
+- **A label for every one of a hundred places.** A label without room is left out until there is some; places that need attention go first.
+- **One region on a turning globe.** It would be behind the horizon for half of the time. Set `turn={0}` and `start` to the middle of the region, or a `point`. It cannot be zoomed: for a town or a country use a map.
+- **Two kinds of place by colour.** `tone` is only for the state. Say the kind in the `label`: "DC Halifax".
+- **Something to see at a `point` that is a `lat` and `lon`.** It only turns there. For a mark, a storm for example, make it a place.
+- **Using it as a map.** It has no borders and no small islands. The land is public domain data from Natural Earth.
+
+## Timeline
+
+A wide band of time. An item with only `at` is an event, drawn as a mark with a label; one with `until` as well is a span, drawn as a bar. A line shows now. Where events crowd together they become one mark with a number.
+
+The labels are the titles. The time is read off the scale, and written out for the item that is picked. Where people must read exact times at a glance, put a `List` with the time as `value` on the board and the `Timeline` in `detail`.
+
+The arrow keys, Home and End move along the items.
+
+### Example
+
+```tsx
+import { type Moment, Timeline } from "gridcom-ui";
+import { useState } from "react";
+
+// A day at a made-up cable repair desk. The day is a fixed one, so the line for now is given.
+const at = (hour: number, minute = 0) => new Date(2027, 2, 9, hour, minute);
+
+const day: Moment[] = [
+  { id: "shift", title: "Day shift", at: at(7), until: at(19) },
+  { id: "skua", title: "Skua on passage", at: at(6, 30), until: at(13, 20), sub: "14 knots" },
+  { id: "splice", title: "Splice at 2,140 m", at: at(13, 50), until: at(17, 30), sub: "Crew of nine" },
+  { id: "power", title: "Shore power off", at: at(9, 40), until: at(10, 25), tone: "warn", sub: "Halifax, planned" },
+  { id: "handover", title: "Handover", at: at(7), sub: "Quiet night" },
+  { id: "fault", title: "Fault found", at: at(8, 12), tone: "down", sub: "Dakar to Cape Town, 611 km out" },
+  { id: "route-1", title: "Traffic moved to the west", at: at(8, 16) },
+  { id: "route-2", title: "Second route up", at: at(8, 21) },
+  { id: "call", title: "Harbour called", at: at(8, 24) },
+  { id: "permit", title: "Permit in", at: at(8, 50) },
+  { id: "sail", title: "Loading done", at: at(9, 5) },
+  { id: "weather", title: "Swell over 4 m", at: at(11, 35), tone: "warn", sub: "Eases by noon" },
+  { id: "grapple", title: "Grapnel down", at: at(13, 25) },
+  { id: "aboard", title: "Cable aboard", at: at(13, 48) },
+  { id: "test", title: "First light test", at: at(16, 40) },
+  { id: "up", title: "Back in service", at: at(18, 5), sub: "If the test holds" },
+];
+
+export default function TimelineExample() {
+  const [pick, setPick] = useState<string | null>("fault");
+  return <Timeline label="Repair, 9 March" items={day} now={at(12, 10)} pick={pick} onPick={setPick} />;
+}
+```
+
+### Props
+
+It also takes the props of a `div`.
+
+```ts
+interface TimelineProps extends Omit<ComponentProps<"div">, "children"> {
+  /** What it is of, for a screen reader: "Tonight". */
+  label: string;
+  /** In any order. */
+  items: Moment[];
+  /** The left end. Left out, the first item. */
+  from?: Time;
+  /** The right end. Left out, the end of the last item. */
+  to?: Time;
+  /** Hours shown before now. With `ahead`, in place of `from` and `to`: the line for now stays put and time passes behind it. */
+  behind?: number;
+  /** Hours shown after now. */
+  ahead?: number;
+  /** Where the line for now is. Left out, it follows the clock; null leaves it out. */
+  now?: Time | null;
+  /** The `id` of the picked item, or null. An item outside the ends is moved into view. */
+  pick?: string | null;
+  /** The item picked at the start, when `pick` is left out. */
+  defaultPick?: string;
+  /** Called with the `id` of the item the user moves to. With none of the three pick props, the timeline is only to look at. */
+  onPick?: (id: string) => void;
+  /** 5 PM, or 17:00 when false. Left out, what is usual where the reader is. */
+  hour12?: boolean;
+  /** An IANA time zone: "Asia/Tokyo". Left out, the reader's own. */
+  timeZone?: string;
+  /** The most rows of labels over the scale. More let more labels show where events crowd. @default 3 */
+  lanes?: number;
+  /** In pixels at the normal letter size, or "fill" to take all of a panel: then there are only as many rows of labels as fit. Left out, what it needs. */
+  height?: number | "fill";
+}
+
+interface Moment {
+  /** Unique on this timeline. */
+  id: string;
+  title: string;
+  /** When it happens, or starts. */
+  at: Time;
+  /** When it ends. With it this is a span, drawn as a bar; without it an event, drawn as a mark. */
+  until?: Time;
+  /** A few more words, shown when it is picked. */
+  sub?: string;
+  /** Its state, by shape as well as colour. @default "ok" */
+  tone?: Tone;
+}
+
+/** A moment: a Date, or milliseconds as `Date.now()` gives them. */
+type Time = Date | number;
+```
+
+### Mistakes to avoid
+
+- **Times as text.** `at` and `until` are a `Date` or milliseconds: `new Date("2027-03-09T07:00:00Z")`, not `"07:00"`.
+- **Both ways of saying what is shown.** Either `from` and `to`, for a fixed day, or `behind` and `ahead` in hours, for a window that moves with the clock.
+- **`pick` without `onPick`.** Then it cannot move. Use both, or `defaultPick`. With none of the three it is only to look at.
+- **"Today" worked out on a server.** That is the day the page was built. See "Next.js" in `start.md`.
+- **Making `items` anew on every render from `Date.now()`.** Everything would shift each time. Work out the times once.
+- **In a narrow panel.** It needs width: `span={12}` on a board.
+- **Thousands of items.** Every one is drawn. A few hundred is fine.
+
+## Readout
+
+Many small labelled values, close together. When one changes, a thin light line under it says so, and grows shorter with time. Nothing flashes.
+
+For a few values about one thing use `Facts`; for one that must be seen from across the room use `Ticker`.
+
+### Example
+
+```tsx
+import { Readout, type ReadoutValue } from "gridcom-ui";
+import { useEffect, useState } from "react";
+
+// Made-up readings from the power feed of an undersea cable. One of them changes every second or so.
+const start: ReadoutValue[] = [
+  { label: "Feed", value: "9.84", unit: "kV" },
+  { label: "Current", value: "1.10", unit: "A" },
+  { label: "Load", value: "71", unit: "%" },
+  { label: "Loss", value: "0.21", unit: "dB/km" },
+  { label: "Pairs lit", value: "14", unit: "of 16" },
+  { label: "Traffic", value: "18.6", unit: "Tb/s" },
+  { label: "Delay", value: "61.2", unit: "ms" },
+  { label: "Errors", value: "3", unit: "/h", tone: "warn" },
+  { label: "Spare pair", value: null },
+  { label: "Repeater 41", value: "0.0", unit: "dBm", tone: "down" },
+  { label: "Sea floor", value: "2.4", unit: "°C" },
+  { label: "Depth", value: "4,118", unit: "m" },
+];
+const moving = [0, 5, 6, 3, 5, 10, 0, 1];
+
+export default function ReadoutExample() {
+  const [values, setValues] = useState(start);
+  useEffect(() => {
+    let beat = 0;
+    const timer = setInterval(() => {
+      const which = moving[beat++ % moving.length];
+      setValues((all) => all.map((v, i) => {
+        if (i !== which) return v;
+        const [now, places] = [Number(start[i].value), String(start[i].value).split(".")[1]?.length ?? 0];
+        return { ...v, value: (now * (1 + Math.sin(beat * 1.7) * 0.03)).toFixed(places) };
+      }));
+    }, 1400);
+    return () => clearInterval(timer);
+  }, []);
+  return <Readout label="Cable feed" values={values} cell={104} />;
+}
+```
+
+### Props
+
+It also takes the props of a `div`.
+
+```ts
+interface ReadoutProps extends Omit<ComponentProps<"div">, "children"> {
+  /** What the values are of, for a screen reader: "Power plant". */
+  label: string;
+  values: ReadoutValue[];
+  /** The least width of one value, in pixels at the normal letter size. As many stand beside each other as fit. @default 92 */
+  cell?: number;
+  /** How long a change can be seen, in ms. @default 9000 */
+  hold?: number;
+  /** "fill" to take all of a panel. Then only the rows that fit whole are shown, so put what matters first. Left out, what its values need. */
+  height?: "fill";
+}
+
+interface ReadoutValue {
+  /** Short; drawn small, in capitals. */
+  label: string;
+  /** The reading as it is written: 48.1, "1,204". Null when there is none. */
+  value: string | number | null;
+  /** Drawn quietly after it: "kV". */
+  unit?: string;
+  /** Its state, by shape as well as colour. @default "ok" */
+  tone?: Tone;
+  /** Needed only when two have the same label. */
+  id?: string;
+}
+```
+
+### Mistakes to avoid
+
+- **The unit inside `value`.** Put it in `unit`, so it is drawn quietly: `{ label: "Feed", value: "9.84", unit: "kV" }`.
+- **Numbers with a different count of decimals each time.** The value would jump in width. Write them out: `value: n.toFixed(2)`.
+- **Two values with the same `label`.** Give them an `id`.
+- **Everything changing at once, every second.** Then the lines under the values say nothing. Update what changed.
+- **Values cut off by the panel.** With `height="fill"` only whole rows are drawn, as many as fit. The rest is left out and nothing says so, so put what matters first and show all of them in `detail`.
+- **News in a readout.** A screen reader is not told of changes here, on purpose. For something a person must hear about, use `Alert`.
+
+## Trace
+
+Readings over time as a filled line. A second set can be drawn downwards from the same line, on the same scale: received against sent. The latest reading is written at the top right.
+
+When one reading is added at the end and one is dropped at the start, the whole line moves along by one place. Any other change is drawn at once.
+
+The top of the scale is written on it, and the bottom when that is not zero. Where a reading is missing put `null`: the line has a gap there, and when the newest is missing a dash stands for it.
+
+### Example
+
+```tsx
+import { Trace } from "gridcom-ui";
+import { useEffect, useState } from "react";
+
+const wave = (i: number, big: number) => Math.max(0, big * (0.5 + 0.3 * Math.sin(i / 4) + 0.2 * Math.sin(i / 1.7)));
+
+export default function TraceExample() {
+  const [end, setEnd] = useState(60);
+  useEffect(() => {
+    const timer = setInterval(() => setEnd((n) => n + 1), 2000);
+    return () => clearInterval(timer);
+  }, []);
+  const at = Array.from({ length: 60 }, (_, i) => end - 60 + i);
+  return (
+    <div style={{ display: "grid", gap: 32 }}>
+      <Trace
+        label="Data link, last two minutes"
+        names={["down", "up"]}
+        points={at.map((i) => wave(i, 84))}
+        mirror={at.map((i) => wave(i + 9, 21))}
+        format={(n) => `${n.toFixed(0)} Mb/s`}
+        height={120}
+      />
+      <Trace
+        label="Freezer, last hour"
+        points={at.map((i) => wave(i, 5) - 21)}
+        min={-25}
+        max={-10}
+        target={-18}
+        format={(n) => `${n.toFixed(1)} °C`}
+      />
+    </div>
+  );
+}
+```
+
+### Props
+
+It also takes the props of a `figure`.
+
+```ts
+interface TraceProps extends Omit<ComponentProps<"figure">, "children"> {
+  /** What is drawn, for its caption and for a screen reader: "Traffic". */
+  label: string;
+  /** Readings from old to new, evenly spaced. Null where there is none: the line has a gap there. */
+  points: (number | null)[];
+  /** Readings drawn downwards from the same line, on the same scale: sent against received. */
+  mirror?: (number | null)[];
+  /** What the two are, when there are two: ["down", "up"]. */
+  names?: [string, string];
+  /** Writes a reading: (n) => `${n.toFixed(1)} Mb/s`. */
+  format?: (reading: number) => string;
+  /** Bottom of the scale: for a temperature, or a value that only moves a little. Not used with `mirror`. @default 0 */
+  min?: number;
+  /** Top of the scale. Left out, a round number above the highest reading. */
+  max?: number;
+  /** A value to keep to, drawn as a broken line. Its number stands beside the latest reading. */
+  target?: number;
+  /** Height of the drawing in pixels at the normal letter size, or "fill" to take all of a panel. @default 96 */
+  height?: number | "fill";
+}
+```
+
+### Mistakes to avoid
+
+- **Objects as `points`.** It takes plain numbers, oldest first, evenly spaced in time: `points={rows.map((r) => r.value)}`.
+- **Adding readings for ever.** Keep a fixed number: `setPoints((p) => [...p.slice(1), latest])`. That is also what makes the line glide.
+- **Changing the array itself.** `push` on the same array does not redraw. Make a new one.
+- **A temperature on a scale from zero.** From 20 to 23 °C looks flat. Set both ends: `min={15} max={25}`, and `target={20}` for the value to keep to. Below zero works the same way: `min={-25} max={-10}`.
+- **Expecting times along the bottom.** There are none: say it in the `label`, "Last four hours".
+- **More than two sets, or something to read exact values from.** Use a chart library for that. This is for the shape of the last few minutes.
+- **`height="fill"` where nothing has a height.** It takes the height of a `BoardPanel`. In a layout of your own, see "A chart and something else in one panel" in `board.md`. Elsewhere give a number.
+
+## Rings
+
+One to four percentages as rings, with the numbers beside them. For a few loads that belong together: processor, memory, disk.
+
+### Example
+
+```tsx
+import { Rings } from "gridcom-ui";
+
+export default function RingsExample() {
+  return (
+    <Rings
+      size={120}
+      readings={[
+        { label: "CPU", percent: 38 },
+        { label: "Memory", percent: 82, warnAt: 90, downAt: 97 },
+        { label: "Disk", percent: 91 },
+      ]}
+    />
+  );
+}
+```
+
+### Props
+
+It also takes the props of a `div`.
+
+```ts
+interface RingsProps extends Omit<ComponentProps<"div">, "children"> {
+  /** One to four, the first outermost. */
+  readings: Reading[];
+  /** Width of the rings, in pixels at the normal letter size. @default 88 */
+  size?: number;
+  /** The numbers beside the rings. Rings alone are hard to compare. @default true */
+  legend?: boolean;
+}
+
+interface Reading {
+  /** Short: "CPU". */
+  label: string;
+  /** 0 to 100; null when there is no reading. */
+  percent: number | null;
+  /** Shown in place of the percentage. */
+  text?: string;
+  /** Percentage where it turns amber. @default 75 */
+  warnAt?: number;
+  /** Percentage where it turns red. @default 90 */
+  downAt?: number;
+  /** Sets the colour yourself, in place of warnAt and downAt. */
+  tone?: Tone;
+}
+```
+
+### Mistakes to avoid
+
+- **A battery, a tank or a score.** From 75 a ring turns amber and from 90 red, because for a load high is bad. When high is good, set `tone` yourself: `tone: percent < 20 ? "down" : "ok"`.
+- **Shares of a whole.** Each ring is its own percentage. They do not add up to 100.
+- **A share between 0 and 1.** `percent` is 0 to 100.
+- **More than four.** The rest are not drawn. Use a `Meter` for each.
+- **0 for "no reading".** Pass `null`: it shows a dash.
+
+## Meter
+
+One labelled reading over a scale cut into segments. For how full something is, or how close to a limit.
+
+### Example
+
+```tsx
+import { Meter } from "gridcom-ui";
+
+export default function MeterExample() {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(12rem, 1fr))", gap: 28 }}>
+      <Meter label="Oxygen" percent={64} sub="412 of 640 l" />
+      <Meter label="Battery" percent={78} text="9.4 kWh" />
+      <Meter label="Coolant" percent={93} sub="Too warm" />
+    </div>
+  );
+}
+```
+
+### Props
+
+It also takes the props of a `div`.
+
+```ts
+interface MeterProps extends Omit<ComponentProps<"div">, "children"> {
+  label: string;
+  /** 0 to 100. */
+  percent: number;
+  /** Shown in place of the percentage: "12.4 GB". */
+  text?: string;
+  /** A quiet line under the scale: "12.4 of 16 GB". */
+  sub?: ReactNode;
+  /** Percentage where it turns amber. @default 75 */
+  warnAt?: number;
+  /** Percentage where it turns red. @default 90 */
+  downAt?: number;
+  /** Sets the colour yourself, in place of warnAt and downAt. */
+  tone?: Tone;
+}
+```
+
+### Mistakes to avoid
+
+- **A battery or a tank.** It turns amber from 75 and red from 90, because for a load high is bad. When high is good, set `tone`: `tone={percent < 20 ? "down" : "ok"}`.
+- **How full something is, where neither end is bad.** Set `tone="ok"`, or a full tank turns red.
+- **The reading as `percent`.** For 5.2 m/s where 15 is the limit: `percent={(5.2 / 15) * 100}` and `text="5.2 m/s"`.
+- **A share between 0 and 1.** `percent` is 0 to 100.
+- **As a progress bar for a task.** Use the browser's `<progress>`, which says so to a screen reader.
+
+## Ticker and FlipText
+
+`Ticker` is a number that counts to its new value. `FlipText` is text whose characters come up into place one by one as they change, like the digits of a clock.
+
+`Meter`, `Rings` and `Clock` use them already.
+
+A `Ticker` counts up from zero when it comes on, but not in a page that comes from a server: that has the reading in it from the start. Text without a number, "Silent", is shown as it is.
+
+### Example
+
+```tsx
+import { Button, FlipText, Ticker } from "gridcom-ui";
+import { useState } from "react";
+
+export default function TickerExample() {
+  const [visitors, setVisitors] = useState(8617);
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 32px", fontFamily: "var(--gc-mono)" }}>
+      <Ticker big value={visitors.toLocaleString("en-US")} />
+      <FlipText text={visitors.toLocaleString("en-US")} style={{ fontSize: "2.75rem", fontWeight: 300 }} />
+      <Button onClick={() => setVisitors((n) => n + 137)}>Count on</Button>
+    </div>
+  );
+}
+```
+
+### Props
+
+Both also take the props of a `span`.
+
+```ts
+interface TickerProps extends Omit<ComponentProps<"span">, "children"> {
+  /** The reading, with its unit: 42, "76%", "8,617", "7.3 Mb/s". */
+  value: string | number;
+  /** For the one number a panel is about: large, light digits of one width. @default false */
+  big?: boolean;
+  /** Its colour. Left out, that of the text round it. */
+  tone?: Tone;
+  /** How long a count takes, in ms. @default 900 */
+  ms?: number;
+}
+
+interface FlipTextProps extends Omit<ComponentProps<"span">, "children"> {
+  text: string;
+}
+```
+
+### Mistakes to avoid
+
+- **Only the number, with the unit after it.** Pass them together: `<Ticker value="7.3 Mb/s" />`. It finds the number, and keeps the unit from jumping.
+- **A unit that changes.** From `"980 KB"` to `"1.2 MB"` it cannot count, so it shows the new text at once.
+- **A comma as the decimal point.** It reads `1,234.5`. Text like `1.234,5` is shown, but counts wrong.
+- **`FlipText` for a sentence, or for something that changes many times a second.** It is for a few characters.
+- **No size.** Both take the size of the text round them. The one number a panel is about is `<Ticker big value="0.72″" />`; another size is `style={{ fontSize: "4rem" }}` as well.
+- **`big` for everything.** One in a panel, or one in each cell.
+
+## Clock
+
+The time. It keeps itself. With `dial` the seconds stand beside it as a ring of sixty marks; `SecondsDial` is that ring alone.
+
+### Example
+
+```tsx
+import { Clock } from "gridcom-ui";
+
+export default function ClockExample() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 48 }}>
+      <Clock />
+      <Clock dial hour12={false} timeZone="Asia/Tokyo" />
+    </div>
+  );
+}
+```
+
+### Props
+
+`Clock` also takes the props of a `div`, `SecondsDial` those of a `span`.
+
+```ts
+interface ClockProps extends Omit<ComponentProps<"div">, "children"> {
+  /** The seconds beside the time, as a ring of sixty marks. It moves all the time, so leave it out where people work or rest. @default false */
+  dial?: boolean;
+  /** 5:14 PM, or 17:14 when false. Left out, what is usual where the reader is. */
+  hour12?: boolean;
+  /** An IANA time zone: "Asia/Tokyo". Left out, the reader's own. */
+  timeZone?: string;
+}
+
+interface SecondsDialProps extends Omit<ComponentProps<"span">, "children"> {
+  /** 0 to 59. */
+  seconds: number;
+  /** Width, in pixels at the normal letter size. @default 72 */
+  size?: number;
+}
+```
+
+### Mistakes to avoid
+
+- **Passing it the time.** It takes none. For the time somewhere else, set `timeZone="Asia/Tokyo"`.
+- **An offset as `timeZone`.** Use a name: `"Europe/Oslo"`, not `"CET+1"`.
+- **`SecondsDial` for a countdown or a percentage.** It is 0 to 59, a minute. Use `Rings` for a percentage.
+
+## KeyFace
+
+A panel drawn small, for the screens in the keys of a macro keypad (118 pixels square on most of them). It is one plain SVG with its colours written in, so it needs no stylesheet and can be turned into a picture on a server.
+
+### Example
+
+```tsx
+import { KeyFace } from "gridcom-ui";
+
+export default function KeyFaceExample() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+      <KeyFace label="Servers" value="38%" sub="3 up" rings={[38, 62, 81]} />
+      <KeyFace label="Link" value="84 Mb" sub="down" trace={[3, 8, 5, 12, 30, 22, 41, 84, 60, 72]} />
+      <KeyFace label="Domes" value="1" sub="stuck" tone="down" />
+      <KeyFace label="Queue" value="12" sub="next 04:20" lit />
+      <KeyFace glyph="back" label="Back" />
+      <KeyFace label="Queue" value="12" sub="next 04:20" theme="gold" />
+    </div>
+  );
+}
+```
+
+### Props
+
+It also takes the props of an `svg`.
+
+```ts
+interface KeyFaceProps extends Omit<ComponentProps<"svg">, "children"> {
+  /** Along the top, in capitals. Eleven letters or so fit. */
+  label?: string;
+  /** The reading: "76%", "12", "3 up". */
+  value?: string;
+  /** A quiet line under it. */
+  sub?: string;
+  /** Colours the reading, and draws a mark beside the label. @default "ok" */
+  tone?: Tone;
+  /** Filled with light: the key that is on. @default false */
+  lit?: boolean;
+  /** Up to three percentages, drawn as rings beside the reading. */
+  rings?: number[];
+  /** Readings from old to new, drawn as a line along the bottom. */
+  trace?: number[];
+  /** A picture in place of the reading. */
+  glyph?: KeyGlyph;
+  /** @default "white" */
+  theme?: ThemeName | Theme;
+  /** Width and height, in pixels. @default 118 */
+  size?: number;
+}
+```
+
+`glyph` is one of `"up"`, `"down"`, `"left"`, `"right"`, `"open"`, `"close"`, `"back"`, `"yes"`, `"no"`, `"stop"`.
+
+### Mistakes to avoid
+
+- **As a card on a web page.** It is drawn for a small screen in a key, and does not follow `<Gridcom theme>`: pass `theme` to each. On a page use `Panel` or `Frame`.
+- **Sentences.** About eleven letters for `label`, seven for `value`.
+- **`glyph` together with `value`, `rings` or `trace`.** The glyph takes the place of the value, and the others would lie over it.
+- **A picture without the font.** When you turn it into a PNG, load Saira Semi Condensed in what draws it.

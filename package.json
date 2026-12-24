@@ -1,0 +1,38 @@
+{
+  "name": "gridcom-ui-repo",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "site"
+  ],
+  "scripts": {
+    "dev": "npm run docs && npm run dev -w site",
+    "build": "npm run build -w gridcom-ui && npm run docs && npm run build -w site",
+    "docs": "node scripts/docs.mjs && node scripts/registry.mjs && shadcn build registry.json --output site/public/r",
+    "preview": "npm run preview -w site",
+    "types": "tsc -p packages/gridcom-ui && tsc -p site && tsc -p tests && node scripts/check-examples.mjs",
+    "test": "vitest run",
+    "test:browsers": "playwright test",
+    "check": "npm run build && npm run types && npm test && npm run test:browsers"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "happy-dom": "^21.0.4",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shadcn": "^4.24.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
