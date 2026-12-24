@@ -2,6 +2,8 @@
 
 React components for sci-fi interfaces: panels with cut corners that grow to full screen, a globe, a timeline, rings, meters, traces, and sounds made in code. For dashboards, wall displays, control rooms and game menus.
 
+![A full screen made with Gridcom UI: a turning globe with cable routes between stations, small readouts on both sides, two charts, and a timeline of the day along the bottom.](https://raw.githubusercontent.com/mutatedplague/gridcom-ui/main/.github/boardroom.png)
+
 **[See the demo](https://mutatedplague.github.io/gridcom-ui/)**, or [every component by itself](https://mutatedplague.github.io/gridcom-ui/components.html).
 
 White light on black, thin lines, one calm move at a time. Colour is kept for what it means.
